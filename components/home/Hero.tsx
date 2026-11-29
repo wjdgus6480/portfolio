@@ -6,7 +6,8 @@ import { HeroCanvas } from "@/components/home/HeroCanvas";
 import { RoleExplorer, type RoleView } from "@/components/home/RoleExplorer";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
-import { TechList } from "@/components/ui/TechTag";
+import { ChipCarousel } from "@/components/ui/ChipCarousel";
+import { TechItems } from "@/components/ui/TechTag";
 
 /** profile의 프로젝트 slug를 실제 프로젝트로 바꾼다. 없는 slug는 화면에 내지 않는다. */
 function resolveRoles(): RoleView[] {
@@ -14,7 +15,17 @@ function resolveRoles(): RoleView[] {
     ...role,
     projects: role.projects.flatMap(({ slug, contributions }) => {
       const project = getProjectBySlug(slug);
-      return project ? [{ slug, title: project.title, category: project.category, contributions }] : [];
+      if (!project) return [];
+      const { system, troubleshooting } = project.detail ?? {};
+      return [
+        {
+          slug,
+          title: project.title,
+          category: project.category,
+          contributions,
+          system: system ? { system, cases: troubleshooting } : undefined,
+        },
+      ];
     }),
   }));
 }
@@ -84,9 +95,9 @@ export function Hero() {
             <div className="mt-8 md:mt-10">
               <h2 className="text-sm font-bold tracking-[0.08em] text-subtle">TECH STACK</h2>
               <p className="mt-1 text-[13px] text-subtle">직무와 관계없이 공통으로 사용하는 기술이에요.</p>
-              <div className="mt-3">
-                <TechList items={hero.commonStack} withIcon />
-              </div>
+              <ChipCarousel label="TECH STACK" className="mt-3">
+                <TechItems items={hero.commonStack} withIcon />
+              </ChipCarousel>
             </div>
           ) : null}
         </Container>

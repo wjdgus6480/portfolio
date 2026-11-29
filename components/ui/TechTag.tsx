@@ -16,6 +16,7 @@ import {
   siNodedotjs,
   siPython,
   siReact,
+  siSpringboot,
   siSqlite,
   siSupabase,
   siSvg,
@@ -43,6 +44,7 @@ const brandIcons: Record<string, SimpleIcon> = {
   SQLite: siSqlite,
   Supabase: siSupabase,
   Python: siPython,
+  "Spring Boot": siSpringboot,
   Vercel: siVercel,
   Netlify: siNetlify,
   Git: siGit,
@@ -122,13 +124,18 @@ export function TechList({ items, withIcon, tone }: TechListProps) {
   if (!items?.length) return null;
   return (
     <ul className="flex flex-wrap gap-2">
-      {items.map((item) => (
-        <li key={item}>
-          <TechTag withIcon={withIcon} tone={tone}>
-            {item}
-          </TechTag>
-        </li>
-      ))}
+      <TechItems items={items} withIcon={withIcon} tone={tone} />
     </ul>
   );
+}
+
+/** <li> 칩들만 돌려준다. ChipCarousel처럼 목록 틀을 따로 두는 곳에서 쓴다. */
+export function TechItems({ items, withIcon, tone }: TechListProps) {
+  return items?.map((item) => (
+    <li key={item}>
+      <TechTag withIcon={withIcon} tone={tone}>
+        {item}
+      </TechTag>
+    </li>
+  ));
 }
