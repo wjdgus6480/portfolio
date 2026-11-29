@@ -2,11 +2,11 @@ import type { Profile } from "./types";
 
 export const profile: Profile = {
   name: "윤정현",
-  role: "AI / Software / Product Developer",
+  role: "AI Backend Engineer",
   hero: {
-    eyebrow: "SOFTWARE DEVELOPER",
+    eyebrow: "AI BACKEND ENGINEER",
     title: "문제를 발견하고,\n직접 구현합니다.",
-    description: "데이터로 원인을 분석하고 기술로 해결하는 개발자, 윤정현입니다.",
+    description: "AI를 실제로 동작하는 서비스로 만드는 백엔드 개발자, 윤정현입니다.",
     // proof(근거 숫자 띠)는 Hero에서 AI를 과하게 강조하지 않도록 빼 두었다. 필요하면 다시 넣는다.
     // 근거: 수상 = projects.ts 다누비 AI / 15일·79% = 집플랜 저장소 origin/main
     // (커밋 191개 중 Co-Authored-By: Claude 151개, 2026-10-15 ~ 10-29) / 4종 = Genloom docs/MODEL_BAKEOFF.md
@@ -198,8 +198,8 @@ export const profile: Profile = {
     },
     after: {
       label: "Code",
-      role: "개발자",
-      detail: "Backend · AI · 1인 서비스 개발",
+      role: "AI 백엔드 개발자",
+      detail: "LLM 연동 · 서버 · 데이터",
       skills: ["문제 정의", "데이터 검증", "규칙 엔진", "테스트"],
     },
     // 단계 짝은 작성자가 준 대응표 그대로 (포트폴리오 개선 프롬프트 v3 §19). 개발 쪽 문장은 projects.ts의 확인된 사례에서.
