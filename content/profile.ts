@@ -31,7 +31,8 @@ export const profile: Profile = {
             { name: "Authentication & Security" },
             { name: "Test-Driven Development" },
           ],
-          tech: ["TypeScript", "Node.js", "Next.js", "MySQL", "TiDB Cloud", "REST API", "Vitest"],
+          // Python · Spring Boot = 사용자 요청으로 추가 (2026-11-29)
+          tech: ["TypeScript", "Node.js", "Next.js", "Python", "Spring Boot", "MySQL", "TiDB Cloud", "REST API", "Vitest"],
           projects: [
             { slug: "jipplan", contributions: ["Backend 개발", "데이터베이스 설계", "API 및 서버 로직 구현"] },
             {

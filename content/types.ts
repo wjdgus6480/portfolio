@@ -21,6 +21,49 @@ export type MarketAnalysis = {
   insight: string;
 };
 
+/** 시스템 구조도의 구성 요소 하나. 누르면 역할 · 기술 · 고민한 점과 연결된 트러블슈팅이 펼쳐진다. */
+export type SystemNode = {
+  id: string;
+  /** 구조도 아이콘: client 화면 · server 서버 · logic 핵심 로직 · db 저장소 · external 외부 API · job 예약 작업 · person 사람 · file 파일 */
+  kind: "client" | "server" | "logic" | "db" | "external" | "job" | "person" | "file";
+  label: string;
+  /** 이름 아래 작은 글씨 (코드 위치 · 실행 환경 등) */
+  sub?: string;
+  role: string;
+  tech: string[];
+  /** 설계하면서 고민한 점 */
+  concerns: string[];
+};
+
+/**
+ * 시스템 구조도. 위에서 아래로 쌓이는 층(예: Frontend → Backend · API → Database)과
+ * 층 사이의 연결(내려가는 요청 · 올라오는 응답)로 데이터가 나갔다 돌아오는 길을 보여 준다.
+ * links[i]는 tiers[i]와 tiers[i + 1] 사이. 문구 앞에 ① ② 같은 순서 번호를 붙인다.
+ * feed는 맨 아래 층으로 미리 데이터를 채워 넣는 흐름(예: 매일 수집 → DB).
+ */
+export type SystemDiagram = {
+  nodes: SystemNode[];
+  tiers: { label: string; sub?: string; nodes: string[] }[];
+  /** protocol = 화살표 위 짧은 기술 표시 (예: "HTTPS · JSON", "SQL") */
+  links: { down: string; up?: string; protocol?: string }[];
+  feed?: { label: string; nodes: string[]; up: string; protocol?: string };
+};
+
+/** 트러블슈팅 한 건. node는 SystemDiagram의 구성 요소 id로, 구조도와 서로 연결된다. */
+export type TroubleCase = {
+  id: string;
+  node: string;
+  title: string;
+  /** 무슨 일이 일어났나 */
+  symptom: string;
+  /** 원인을 어떻게 찾았고 무엇이었나 */
+  cause: string;
+  /** 어떻게 고쳤나 */
+  fix: string;
+  /** 다시 안 생기게 무엇을 남겼나 (근거가 있을 때만) */
+  prevent?: string;
+};
+
 /**
  * 상세 페이지 섹션. 문자열 배열은 짧은 항목 목록으로 표시되며, 비어 있으면 화면에서 숨겨진다.
  * 한 항목은 한두 줄 이내로 쓴다.
@@ -42,6 +85,10 @@ export type ProjectDetail = {
   screens?: { src: string; alt: string; caption: string }[];
   /** 처리 파이프라인 단계 (화살표로 이어서 표시) */
   architecture?: string[];
+  /** 누를 수 있는 시스템 구조도. troubleshooting과 node id로 연결된다. */
+  system?: SystemDiagram;
+  /** 문제 → 원인 → 해결 → 재발 방지. 근거(커밋 · 문서)가 있는 사례만 쓴다. */
+  troubleshooting?: TroubleCase[];
   /** 기술 결정과 이유 */
   decisions?: { decision: string; why: string }[];
   /** 테스트·품질: 숫자 + 짧은 설명. 확인되지 않은 숫자는 metrics에서 뺀다. */
