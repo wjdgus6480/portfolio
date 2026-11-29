@@ -1,16 +1,6 @@
 @import "tailwindcss";
 
 /*
- * About 타임라인 고정 모드. components/home/AboutTimeline.tsx의 PIN_QUERY와 같은 조건이어야 한다.
- * 넓고 충분히 높은 화면 + 마우스·트랙패드 + 동작 줄이기 꺼짐일 때만 섹션을 sticky로 고정한다.
- */
-@custom-variant pin {
-  @media (min-width: 768px) and (min-height: 640px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    @slot;
-  }
-}
-
-/*
  * 디자인 토큰: claude/skills/design-theme/SKILL.md §4. 1차 버전은 Light Mode만 지원한다.
  * 흰 페이지 + 회색 띠(surface-weak) 섹션, 테두리 대신 면으로 구분하는 부드러운 톤.
  * 텍스트 색은 흰 배경과 surface-weak 위에서 모두 4.5:1 이상이 되게 골랐다.
@@ -154,6 +144,45 @@ dd {
 /* Hero 직무 전환: 바뀐 내용이 짧게 떠오른다. 동작 줄이기 설정에서는 아래 공통 규칙으로 꺼진다 */
 .role-fade {
   animation: role-fade var(--duration-base) var(--ease-standard) both;
+}
+
+/* 소개 사고방식 지도: 임상 → 개발로 흐르는 점선, 자동 넘김 진행 막대 */
+.dash-flow {
+  animation: dash-flow 0.9s linear infinite;
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+/* 전후 카드 사이 화살표가 앞으로 살짝 밀린다 (모바일에서는 부모가 회전해 아래로) */
+.about-arrow svg {
+  animation: arrow-nudge 1.6s var(--ease-standard) infinite;
+}
+
+@keyframes arrow-nudge {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 3px 0;
+  }
+}
+
+.step-progress {
+  animation: step-progress linear both;
+}
+
+@keyframes step-progress {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
 }
 
 @keyframes role-fade {

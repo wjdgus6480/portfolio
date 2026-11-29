@@ -184,54 +184,58 @@ export const profile: Profile = {
   },
   about: {
     title: "물리치료학에서 소프트웨어로",
-    paragraphs: ["물리치료학에서 시작해 AI와 소프트웨어 개발로 영역을 넓혀 왔습니다."],
-    // TODO: 확인된 경험만 추가 (전환 계기, 현재 관심 분야 등)
-    path: ["물리치료학", "AI / Software Development"],
-    lead: "문제를 이해하고, 원인을 찾고, 직접 해결하는 개발자로 성장해 왔습니다.",
-    timeline: [
+    lead: "환자를 평가하고 치료하던 방식 그대로, 문제를 평가하고 코드로 해결합니다.",
+    paragraphs: [
+      "물리치료사로서 사람의 상태를 관찰하고 문제를 정의하는 법을 배웠고, 지금은 그 방식을 데이터와 소프트웨어로 확장하고 있습니다.",
+    ],
+    // 직무 · 업무는 사용자 확인 (2026-11-29): 재활의학과 의원 물리치료사, 도수치료 전담.
+    // 기간 · 병원 이름은 쓰지 않는다.
+    before: {
+      label: "Clinic",
+      role: "물리치료사",
+      detail: "재활의학과 의원 · 도수치료 전담",
+      skills: ["도수치료", "운동치료", "근골격계 재활", "평가 · 재평가"],
+    },
+    after: {
+      label: "Code",
+      role: "개발자",
+      detail: "Backend · AI · 1인 서비스 개발",
+      skills: ["문제 정의", "데이터 검증", "규칙 엔진", "테스트"],
+    },
+    // 단계 짝은 작성자가 준 대응표 그대로 (포트폴리오 개선 프롬프트 v3 §19). 개발 쪽 문장은 projects.ts의 확인된 사례에서.
+    thinking: [
       {
-        id: "healthcare",
-        label: "Healthcare",
-        caption: "물리치료학",
-        icon: "healthcare",
-        points: ["물리치료학 전공", "재활 현장 근무", "사람의 움직임과 기능, 개인별 요구를 이해한 경험"],
+        clinic: { step: "상태 관찰", desc: "어디가, 언제, 어떤 동작에서 아픈지 묻고 움직임을 본다" },
+        code: { step: "사용자 문제 정의", desc: "관광객의 진짜 질문 '지금 들어가면 다 보고 나올 수 있나'를 문제로 정했다" },
       },
       {
-        id: "problem-solving",
-        label: "Problem Solving",
-        caption: "원인을 찾는 접근",
-        icon: "problem",
-        points: [
-          "현상만 보는 것이 아니라 문제의 원인을 파악하는 접근",
-          "문제 정의와 요구사항 분석",
-          "해결 방법을 구조화하는 사고방식",
-        ],
+        clinic: { step: "기능 평가", desc: "가동범위 · 근력 · 특수검사로 상태를 확인한다" },
+        code: { step: "데이터 검증", desc: "공공데이터를 하나씩 검증해 실측값이 아닌 자료는 뺐다" },
       },
       {
-        id: "development",
-        label: "Development",
-        caption: "직접 구현",
-        icon: "development",
-        points: [
-          "서비스 기획 및 구조 설계",
-          "프론트엔드와 백엔드 개발",
-          "데이터베이스와 API 설계 및 구현",
-          "AI 도구를 활용한 1인 개발 경험",
-        ],
-        projects: ["jipplan", "danubi-ai"],
+        clinic: { step: "치료 목표 설정", desc: "환자마다 해도 되는 것과 하면 안 되는 것을 정하고 운동을 처방한다" },
+        code: { step: "비즈니스 규칙 정의", desc: "정책 자격 기준을 규칙으로 만들고, 확인 못 하는 조건은 '추가 확인'으로 나눴다" },
       },
       {
-        id: "growth-delivery",
-        label: "Growth & Delivery",
-        caption: "배포와 데이터",
-        icon: "growth",
-        points: [
-          "테스트 및 검증",
-          "실제 서비스 배포",
-          "Google Analytics를 활용한 접속 데이터 추적",
-          "네이버 API를 활용한 검색량 및 키워드 데이터 분석",
-        ],
-        projects: ["jipplan", "danubi-ai", "genloom"],
+        clinic: { step: "재평가", desc: "치료 뒤 다시 측정해 효과를 확인하고 계획을 고친다" },
+        code: { step: "테스트와 결과 검증", desc: "판정 엔진은 테스트를 먼저 쓰고, 동시 요청은 실제 DB로 다시 검사했다" },
+      },
+    ],
+    insights: [
+      {
+        title: "아픈 곳과 원인은 다를 수 있다",
+        clinic: "아픈 부위만 치료하지 않고, 통증을 만든 원인을 찾아간다.",
+        code: "API에서 난 500 오류의 원인을 DB 잠금 기록에서 찾아 고쳤다.",
+      },
+      {
+        title: "안 되는 것부터 거른다",
+        clinic: "운동을 처방하기 전에 해서는 안 되는 동작부터 확인한다.",
+        code: "휴관 · 운휴처럼 갈 수 없는 곳을 먼저 거른 뒤에만 점수를 매겼다.",
+      },
+      {
+        title: "이해해야 따라온다",
+        clinic: "환자가 이유를 이해해야 운동을 꾸준히 따라 한다.",
+        code: "판정 결과마다 통과한 조건과 근거를 함께 보여 준다.",
       },
     ],
   },
