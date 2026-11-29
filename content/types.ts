@@ -184,16 +184,17 @@ export type HeroRole = {
   projects: { slug: string; contributions: string[] }[];
 };
 
-/** About 타임라인 한 단계. icon은 AboutTimeline의 아이콘 이름 */
-export type AboutStep = {
-  id: string;
-  label: string;
-  /** 노드 아래 짧은 한국어 설명 */
-  caption: string;
-  icon: "healthcare" | "problem" | "development" | "growth";
-  points: string[];
-  /** content/projects.ts의 slug. 없는 slug는 화면에 나오지 않는다. */
-  projects?: string[];
+/** 소개의 '사고방식 지도' 한 줄: 임상의 단계 ↔ 개발의 단계 */
+export type ThinkingLink = {
+  clinic: { step: string; desc: string };
+  code: { step: string; desc: string };
+};
+
+/** 소개의 '임상에서 가져온 것' 카드 하나 */
+export type ClinicInsight = {
+  title: string;
+  clinic: string;
+  code: string;
 };
 
 export type Profile = {
@@ -225,13 +226,16 @@ export type Profile = {
   };
   about: {
     title: string;
-    paragraphs: string[];
-    /** 경로 표시. 예: ["물리치료학", "AI / Software"] */
-    path?: string[];
     /** 제목 아래 핵심 메시지 한 문장 */
     lead?: string;
-    /** 가로 타임라인 단계. 배열 순서가 화면 순서다. */
-    timeline?: AboutStep[];
+    paragraphs: string[];
+    /** 전후 카드: 물리치료사 → 개발자. 확인된 직무 · 업무만 쓴다 (기간 · 병원 이름은 쓰지 않는다). */
+    before: { label: string; role: string; detail: string; skills: string[] };
+    after: { label: string; role: string; detail: string; skills: string[] };
+    /** 사고방식 지도. 배열 순서가 화면 순서다. */
+    thinking: ThinkingLink[];
+    /** 임상에서 가져온 습관 → 개발 사례 */
+    insights: ClinicInsight[];
   };
   contact: {
     title: string;
