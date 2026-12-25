@@ -11,12 +11,15 @@ const sizes = {
   hero: "size-24 rounded-3xl text-4xl md:size-32 md:text-5xl",
 };
 
+/** 두세 글자 마크는 한 줄에 들어가게 글자를 줄인다 */
+const markSizes = { card: "text-[11px] sm:text-[13px]", hero: "text-2xl md:text-[34px]" };
+
 type BrandMarkProps = {
-  project: Pick<Project, "slug" | "title" | "logo">;
+  project: Pick<Project, "slug" | "title" | "logo" | "mark">;
   size: keyof typeof sizes;
 };
 
-/** 프로젝트 로고. 로고가 없으면 제목 첫 글자 모노그램을 표시한다. */
+/** 프로젝트 로고. 로고가 없으면 mark, 그것도 없으면 제목 첫 글자 모노그램을 표시한다. */
 export function BrandMark({ project, size }: BrandMarkProps) {
   return (
     <ViewTransition name={brandTransitionName(project.slug)} share="morph" default="none">
@@ -31,6 +34,8 @@ export function BrandMark({ project, size }: BrandMarkProps) {
             sizes="128px"
             className="object-cover"
           />
+        ) : project.mark ? (
+          <span aria-hidden className={`whitespace-nowrap ${markSizes[size]}`}>{project.mark}</span>
         ) : (
           <span aria-hidden>{Array.from(project.title)[0]?.toUpperCase()}</span>
         )}

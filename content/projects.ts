@@ -1383,6 +1383,76 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "anatomy-atlas",
+    // 사용자 요청(2026-12-26): Healthcare 직무 탭과 상세 페이지에서만 보여 준다.
+    roleOnly: true,
+    kind: "web",
+    title: "전신 해부학 지도",
+    mark: "해부학",
+    category: "해부학 교육 자료",
+    featured: false,
+    summary: "뼈 · 근육 · 신경 · 장기 686개 항목을 한국어로 찾아보고, 3D로 돌려 볼 수 있는 무료 공개 해부학 자료",
+    tech: ["Python", "JavaScript", "3D (GLB)", "JSON · CSV", "GitHub Pages", "Claude Code"],
+    status: "live",
+    period: "2026.12 –",
+    links: {
+      demo: "https://wjdgus6480.github.io/korean-anatomy-atlas/",
+      github: "https://github.com/wjdgus6480/korean-anatomy-atlas",
+    },
+    gallery: [
+      { src: "/projects/anatomy-atlas/01-all.webp", alt: "전신 해부학 지도 화면 — 왼쪽에 층 목록, 오른쪽에 근육까지 모두 켠 3D 전신 모델", caption: "전체 — 뼈 · 근육 · 신경 · 혈관을 한 번에" },
+      { src: "/projects/anatomy-atlas/04-spinal-nerves.webp", alt: "신경 층과 척수만 켜고 뒤에서 가까이 본 화면", caption: "척수와 신경 — 필요한 구조만 함께 켜기" },
+      { src: "/projects/anatomy-atlas/03-nerves.webp", alt: "신경 층만 켠 전신 화면", caption: "신경만 — 온몸의 신경 경로 보기" },
+      { src: "/projects/anatomy-atlas/02-bones.webp", alt: "뼈 층만 켠 전신 화면", caption: "뼈만 — 전신 골격 보기" },
+    ],
+    highlights: [
+      "뼈 · 근육 · 신경 · 장기를 층별로 켜고 끄거나 하나만 골라 보기",
+      "한글 신용어 · 구용어 · 영어 어느 쪽으로도 검색",
+      "근육은 기시 · 정지 · 작용 · 지배신경, 뼈는 관절과 표지점까지 표시",
+      "3D 모델 · 투명 배경 그림 · JSON · CSV를 내려받아 다시 쓸 수 있음",
+    ],
+    // 근거: korean-anatomy-atlas README · data (v0.2.0). README의 308개 중 3개는 위키백과만 근거라 305개로 적는다. 수치를 바꿀 때는 저장소를 먼저 확인한다.
+    detail: {
+      metrics: [
+        { value: "686개", label: "정리한 해부학 항목" },
+        { value: "628개", label: "3D 모델 · 그림이 있는 항목" },
+        { value: "305개", label: "교재와 대조한 항목" },
+        { value: "921개", label: "한 · 영 용어표" },
+      ],
+      overview: [
+        "물리치료사의 해부학 지식을 바탕으로, AI 도구를 활용해 직접 기획하고 만든 한국어 해부학 자료",
+        "용어 순서, 색, 2D · 3D 분리, 출처 표시 기준을 먼저 정하고, 그 기준에 맞춰 제작했다",
+        "해부학을 배우고 가르칠 때 기본 지식으로 참고하는 교육 자료로, 물리치료사인 제작자가 내용을 직접 검수했다",
+      ],
+      target: [
+        { label: "사용자", value: "물리치료 · 보건계열 학생과 해부학 자료가 필요한 교육자 · 개발자" },
+        { label: "목표", value: "신용어와 구용어가 섞여 헷갈리는 해부학을 한 화면에서 찾아보게 한다" },
+      ],
+      flow: [
+        "자료 범위와 용어 · 출처 기준 정하기",
+        "공개 3D 자료(BodyParts3D)로 모델과 그림 만들기",
+        "교재와 대조하고 직접 검수해 내용 고치기",
+        "웹 지도와 내려받기 자료로 공개",
+      ],
+      decisions: [
+        { decision: "신용어와 구용어를 함께 표기", why: "신용어와 구용어가 함께 쓰이고 있어, '영어_신용어(구용어)' 순서로 통일해 어느 쪽으로든 찾을 수 있게 했다." },
+        { decision: "직접 그린 모식도를 따로 표시", why: "원본에 없는 구조 123개는 실제로 잰 모양이 아니므로 이름과 화면에 모식도라고 밝혔다." },
+        { decision: "대조한 책을 항목마다 기록", why: "어떤 자료로 확인한 내용인지 항목별로 되짚을 수 있게 했다." },
+      ],
+      // 근거: korean-anatomy-atlas ATTRIBUTION.md. 3D 원본의 저작자 표시는 CC BY 4.0 조건이라 지우지 않는다.
+      references: [
+        { name: "BodyParts3D 4.0 · 3.0", use: "3D 모델의 원본. 웹용 GLB로 변환하고 색 · 재질을 입혔으며, 그림도 이 모델로 만들었다.", license: "© The Database Center for Life Science, CC BY 4.0", href: "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" },
+        { name: "Gray's Anatomy 20판 (1918)", use: "근육의 기시 · 정지와 뼈의 관절을 대조했다. 옛 용어와 지금과 다른 신경뿌리는 그대로 옮기지 않았다.", license: "저작권 만료" },
+        { name: "OpenStax Anatomy and Physiology 2e", use: "근육 · 뼈 · 말초신경 장을 읽고 사실만 확인했다. 문장 · 표 · 그림은 옮기지 않았다.", license: "CC BY-NC-SA", href: "https://openstax.org/details/books/anatomy-and-physiology-2e" },
+        { name: "Wikidata · 영어 위키백과", use: "근육 정보와 한글 용어를 견주어 보는 보조 자료로 썼다. 문장은 복사하지 않았다." },
+        { name: "직접 그린 모식도", use: "원본에 없는 구조 123개는 뼈와 주변 구조의 위치를 기준으로 새로 그리고, 모식도라고 표시했다." },
+      ],
+      roadmap: [
+        { title: "움직임을 배우는 교육용 자료 만들기", desc: "해부학 정보를 기반으로, 뼈 · 근육 · 신경이 만들어 내는 움직임을 보여 주는 교육용 자료를 만드는 것이 목표다" },
+      ],
+    },
+  },
+  {
     slug: "jarvis-mymemory",
     hidden: true,
     title: "JARVIS / MyMemory",

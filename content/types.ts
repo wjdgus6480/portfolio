@@ -93,6 +93,8 @@ export type ProjectDetail = {
   decisions?: { decision: string; why: string }[];
   /** 테스트·품질: 숫자 + 짧은 설명. 확인되지 않은 숫자는 metrics에서 뺀다. */
   testing?: { metrics?: { value: string; label: string }[]; items: string[] };
+  /** 참고 자료: 무엇을 어디에 어떻게 썼는지와 이용 조건 */
+  references?: { name: string; use: string; license?: string; href?: string }[];
   /** 한계와 다음 단계 */
   limits?: string[];
   /** 추후 계획. 한 단계는 짧은 제목 + 한 줄 설명 */
@@ -129,6 +131,8 @@ export type Project = {
   kind?: ProjectKind;
   /** true면 Home·상세 페이지 어디에도 나오지 않는다 (개발 중·폐기 예정 보관용) */
   hidden?: boolean;
+  /** true면 Home 프로젝트 목록에는 넣지 않고, 직무 탭과 상세 페이지에서만 보여 준다 */
+  roleOnly?: boolean;
   /** 홈 타일 이름 아래 작은 글씨로 표시되는 분류. 6~8자 이내. 예: "관광 코스 AI" */
   category?: string;
   /** 카드와 상세 헤더에 표시되는 한 줄 소개. 카드 한두 줄에 들어가도록 짧게 쓴다. */
@@ -144,11 +148,15 @@ export type Project = {
   period?: string;
   /** src는 public/ 기준 경로. 예: "/projects/link.png" */
   image?: { src: string; alt: string };
+  /** 상세 헤더에서 넘겨 보는 화면 사진 (16:9). 있으면 image 대신 표시된다. */
+  gallery?: { src: string; alt: string; caption: string }[];
   /**
    * 카드와 상세 헤더에 표시되는 브랜드 로고. src는 public/ 기준 경로. 예: "/projects/link-logo.svg"
    * 없으면 제목 첫 글자로 만든 모노그램을 표시한다.
    */
   logo?: { src: string; alt: string };
+  /** 로고가 없을 때 제목 첫 글자 대신 쓰는 짧은 글자 마크. 2~3자. 예: "해부학" */
+  mark?: string;
   links?: ProjectLinks;
   /** 데모 주소 QR 이미지. src는 public/ 기준 경로. 반드시 links.demo와 같은 주소를 가리켜야 한다. */
   qr?: { src: string; alt: string };

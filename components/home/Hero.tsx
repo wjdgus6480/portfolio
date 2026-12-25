@@ -23,6 +23,7 @@ function resolveRoles(): RoleView[] {
           title: project.title,
           category: project.category,
           contributions,
+          github: project.links?.github,
           system: system ? { system, cases: troubleshooting } : undefined,
         },
       ];
