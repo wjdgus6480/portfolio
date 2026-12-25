@@ -36,7 +36,7 @@ export const profile: Profile = {
           projects: [
             { slug: "jipplan", contributions: ["Backend 개발", "데이터베이스 설계", "API 및 서버 로직 구현"] },
             {
-              // 근거: projects.ts 냥집사 — 본인 커밋 범위 (3인 팀)
+              // 근거: projects.ts 냥집사 — 본인 커밋 범위 (팀 프로젝트)
               slug: "nyangjipsa",
               contributions: ["이메일 · 카카오 · 구글 회원 인증", "공공데이터 5개 업종 수집과 주변 검색", "관리자 성장 분석 API와 캐시"],
             },
