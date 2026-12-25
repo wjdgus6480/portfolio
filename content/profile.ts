@@ -32,9 +32,14 @@ export const profile: Profile = {
             { name: "Test-Driven Development" },
           ],
           // Python · Spring Boot = 사용자 요청으로 추가 (2026-11-29)
-          tech: ["TypeScript", "Node.js", "Next.js", "Python", "Spring Boot", "MySQL", "TiDB Cloud", "REST API", "Vitest"],
+          tech: ["TypeScript", "Node.js", "Next.js", "Python", "Spring Boot", "MySQL", "TiDB Cloud", "Rust", "PostgreSQL", "REST API", "Vitest"],
           projects: [
             { slug: "jipplan", contributions: ["Backend 개발", "데이터베이스 설계", "API 및 서버 로직 구현"] },
+            {
+              // 근거: projects.ts 냥집사 — 본인 커밋 범위 (3인 팀)
+              slug: "nyangjipsa",
+              contributions: ["이메일 · 카카오 · 구글 회원 인증", "공공데이터 5개 업종 수집과 주변 검색", "관리자 성장 분석 API와 캐시"],
+            },
             {
               slug: "gas-automation",
               contributions: ["YouTube · NVIDIA REST API 연동", "응답 데이터 파싱 · 검증 후 시트 저장", "동시 실행 잠금 · 실행 결과 기록"],

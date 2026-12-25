@@ -16,7 +16,7 @@ export const workGroups = [
     kind: "web",
     part: "PART 1 · 공개 서비스",
     title: "AI로 만든 제품, 바로 써볼 수 있어요",
-    description: "누구나 접속해 쓸 수 있는 서비스를 기획부터 배포까지 1인으로 완성했어요",
+    description: "누구나 접속해 쓸 수 있는 서비스예요. 혼자 만든 것과 팀에서 함께 만든 것이 있어요",
   },
   {
     kind: "ai",
