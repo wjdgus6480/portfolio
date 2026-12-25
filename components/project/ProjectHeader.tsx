@@ -7,6 +7,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { AiRole } from "@/components/ui/AiRole";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { BrandMark, titleTransitionName } from "./BrandMark";
+import { ImageCarousel } from "./ImageCarousel";
 
 export function ProjectHeader({ project }: { project: Project }) {
   const { links } = project;
@@ -89,7 +90,11 @@ export function ProjectHeader({ project }: { project: Project }) {
       )}
       </div>
 
-      {project.image && (
+      {project.gallery?.length ? (
+        <div className="reveal mt-12">
+          <ImageCarousel label={`${project.title} 화면`} images={project.gallery} />
+        </div>
+      ) : project.image && (
         <div className="reveal relative mt-12 aspect-[16/9] overflow-hidden rounded-xl border border-border bg-surface-weak">
           <Image
             src={project.image.src}

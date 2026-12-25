@@ -10,12 +10,12 @@ export function getAllProjects(): Project[] {
 
 export function getFeaturedProjects(kind?: ProjectKind): Project[] {
   return projects.filter(
-    (project) => project.featured && (!kind || (project.kind ?? "web") === kind),
+    (project) => project.featured && !project.roleOnly && (!kind || (project.kind ?? "web") === kind),
   );
 }
 
 export function getOtherProjects(): Project[] {
-  return projects.filter((project) => !project.featured);
+  return projects.filter((project) => !project.featured && !project.roleOnly);
 }
 
 export function getProjectBySlug(slug: string): Project | undefined {

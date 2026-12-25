@@ -129,6 +129,25 @@ export const profile: Profile = {
             },
           ],
         },
+        {
+          id: "healthcare",
+          label: "Healthcare",
+          intro: "물리치료 현장에서 쌓은 해부학 지식을, 누구나 찾아보고 다시 쓸 수 있는 데이터와 서비스로 만듭니다.",
+          // 근거: korean-anatomy-atlas README · REVIEW.md (v0.2.0, 2026-12-25)
+          competencies: [
+            { name: "Clinical Domain Knowledge" },
+            { name: "Medical Data Structuring" },
+            { name: "Terminology Management" },
+            { name: "Source Verification" },
+          ],
+          tech: ["Python", "JavaScript", "3D (GLB)", "JSON · CSV", "GitHub Pages"],
+          projects: [
+            {
+              slug: "anatomy-atlas",
+              contributions: ["자료 기준 · 용어 규칙 설계", "AI 도구를 활용해 3D 지도와 데이터 제작", "내용 검수 후 GitHub 공개"],
+            },
+          ],
+        },
       ],
     },
     // 근거: TypeScript·MySQL·Next.js·React = 집플랜 / JavaScript·Node.js = 다누비 AI /

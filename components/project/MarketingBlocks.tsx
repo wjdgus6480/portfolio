@@ -132,6 +132,29 @@ export function LabeledList({ rows }: { rows: Detail["target"] }) {
   );
 }
 
+/** 참고 자료 목록: 이름 · 활용 방법 · 이용 조건 */
+export function ReferenceList({ items }: { items: Detail["references"] }) {
+  return (
+    <ul className="space-y-3">
+      {items.map(({ name, use, license, href }) => (
+        <li key={name} className={`${card} p-5`}>
+          <p className="font-bold tracking-tight">
+            {href ? (
+              <a href={href} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                {name} <span aria-hidden>↗</span>
+              </a>
+            ) : (
+              name
+            )}
+          </p>
+          <p className="mt-1 leading-relaxed text-muted">{use}</p>
+          {license && <p className="mt-1 text-sm text-subtle">{license}</p>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** 3C 분석 카드 + 차별점 한 줄 */
 export function MarketAnalysisBlock({ market }: { market: Detail["market"] }) {
   const cardClass = `${card} p-5`;

@@ -13,6 +13,8 @@ export type RoleProject = {
   title: string;
   category?: string;
   contributions: string[];
+  /** 공개 저장소 주소. 있으면 카드에 GitHub 링크가 붙는다. */
+  github?: string;
   /** 프로젝트 detail.system · troubleshooting. 있으면 관련 프로젝트 카드로 아키텍처를 켜고 끌 수 있다. */
   system?: { system: SystemDiagram; cases?: TroubleCase[] };
 };
@@ -76,7 +78,7 @@ export function RoleExplorer({ title, description, roles }: RoleExplorerProps) {
         aria-labelledby={headingId}
         aria-controls={panelId}
         onKeyDown={onKeyDown}
-        className="mt-6 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 md:grid-cols-4 md:gap-2.5"
+        className="mt-6 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 md:grid-cols-5 md:gap-2.5"
       >
         {roles.map((item, index) => {
           const checked = index === selectedIndex;
@@ -218,7 +220,12 @@ function RoleProjects({ projects }: { projects: RoleProject[] }) {
             <div className="min-w-0 flex-1">
               <p className="flex items-baseline gap-2">
                 <span className="font-bold tracking-tight">{project.title}</span>
-                {project.category && <span className="truncate text-[12px] text-subtle">{project.category}</span>}
+                {project.category && (
+                  // GitHub 링크까지 있는 카드는 좁은 화면에서 제목 자리가 모자라 분류를 숨긴다
+                  <span className={`truncate text-[12px] text-subtle ${project.github ? "hidden sm:inline" : ""}`}>
+                    {project.category}
+                  </span>
+                )}
               </p>
               <p className="mt-0.5 line-clamp-1 text-[13px] text-muted">{project.contributions.join(" · ")}</p>
             </div>
@@ -249,6 +256,17 @@ function RoleProjects({ projects }: { projects: RoleProject[] }) {
                 </button>
               ) : (
                 <div className="flex min-w-0 flex-1 items-center px-4 py-3">{summary}</div>
+              )}
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title} GitHub 저장소 (새 창)`}
+                  className="flex shrink-0 items-center gap-0.5 border-l border-border/70 px-3 text-[13px] font-semibold text-subtle transition-colors duration-150 hover:text-accent"
+                >
+                  GitHub <span aria-hidden>↗</span>
+                </a>
               )}
               <Link
                 href={`/projects/${project.slug}`}
