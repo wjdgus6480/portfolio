@@ -673,8 +673,8 @@ export const projects: Project[] = [
     title: "냥집사",
     category: "반려묘 건강관리",
     featured: true,
-    summary: "초보 집사를 위한 AI 건강 상담 · 동물병원 지도 서비스. 3인 팀에서 회원 인증, 공공데이터 수집, 운영 분석을 맡았습니다",
-    aiRole: "담당 기능을 Claude Code와 함께 구현하고 테스트로 확인",
+    summary: "초보 집사가 고양이 증상을 상담하고 가까운 동물병원을 찾는 서비스 (3인 팀, 회원 인증 · 데이터 수집 · 운영 분석 담당)",
+    aiRole: "Claude Code와 함께 구현 — 지표 기준과 기능 범위는 사람이 결정",
     logo: { src: "/projects/nyangjipsa-logo.png", alt: "냥집사 로고" },
     tech: ["Claude Code", "Rust", "Axum", "PostgreSQL", "PostGIS", "SQLx", "React", "TypeScript", "Vite", "네이버 지도 API", "Amplitude", "Docker", "Render", "Neon", "Vercel"],
     status: "live",
@@ -700,19 +700,19 @@ export const projects: Project[] = [
       // 커밋 근거: 병합 제외 본인 커밋 41개 중 Co-Authored-By: Claude 40개
       aiUsage: [
         { title: "AI 코딩 에이전트와 개발", desc: "담당한 커밋 41개 중 40개를 Claude Code와 공동 작성했다." },
-        { title: "직접 정한 것", desc: "무엇을 핵심 지표로 볼지, 비교할 수 없는 숫자를 어떻게 보여 줄지 정하고 구현을 맡겼다." },
+        { title: "직접 정한 것", desc: "핵심 지표를 무엇으로 볼지, 비교할 수 없는 숫자를 어떻게 보여 줄지 먼저 정하고 구현을 맡겼다." },
         { title: "테스트로 확인", desc: "가입 · 로그인 · 권한 · 탈퇴를 실제 DB에 붙인 통합 테스트로 확인했다." },
       ],
       overview: [
         "고양이를 처음 키우는 사람이 증상을 상담하고, 가까운 동물병원과 진료비를 찾아보는 서비스",
-        "3명이 기능을 나눠 만든 팀 프로젝트로, 이 페이지는 제가 맡은 부분을 중심으로 정리했습니다",
+        "3명이 기능을 나눠 만든 팀 프로젝트. 이 페이지는 직접 맡은 부분을 중심으로 정리했다",
         "담당: 회원 인증 · 공공데이터 수집 · 반려묘 정보 · 관리자 분석 · 콘텐츠 스튜디오 · 소개 페이지 · 초기 배포",
-        "AI 상담의 답변 로직, 진료비 데이터, 길찾기는 다른 팀원이 맡았습니다",
+        "AI 상담의 답변 로직, 진료비 데이터, 길찾기는 다른 팀원이 맡았다",
       ],
       target: [
         { label: "핵심 타깃", value: "고양이를 처음 키우는 초보 집사" },
         { label: "핵심 질문", value: "\"지금 병원에 가야 할까? 간다면 어디로, 얼마나 들까?\"" },
-        { label: "핵심 지표", value: "진료비를 조회한 사용자 수. 처음에는 병원 연결 수였지만, 서비스의 가치에 더 가까운 행동으로 바꿨다" },
+        { label: "핵심 지표", value: "진료비를 조회한 사용자 수. 처음에 정한 '병원 연결 수'에서 바꿨다" },
       ],
       flow: [
         "증상을 AI에게 상담하기",
@@ -734,7 +734,7 @@ export const projects: Project[] = [
       analytics: [
         {
           decision: "핵심 지표를 '진료비 조회 사용자'로",
-          why: "병원 연결 버튼을 누른 수보다, 병원비를 확인하려는 사용자의 목적에 더 가까운 행동이라고 봤다.",
+          why: "병원 연결 버튼을 누른 수보다 사용자가 이 서비스를 찾는 이유에 더 가까운 행동이라고 봤다.",
         },
         {
           decision: "'수집 전'과 0을 구분",
@@ -746,7 +746,7 @@ export const projects: Project[] = [
         },
       ],
       architecture: ["공공데이터 API", "정리 · 좌표 변환", "PostgreSQL · PostGIS", "Rust API", "React 화면", "Amplitude", "관리자 분석"],
-      // 근거: 01_backend/src (auth, cats.rs, ingest.rs, public_data.rs, amplitude.rs, routes/admin_*), migrations 0003 · 0005 · 0009, 02_frontend/vercel.json
+      // 근거: 01_backend/src (auth, cats.rs, ingest.rs, public_data.rs, amplitude.rs, routes/admin_*), migrations 0003 · 0005 · 0010, 02_frontend/vercel.json
       system: {
         tiers: [
           { label: "Frontend", sub: "Vercel", nodes: ["browser", "admin"] },
@@ -771,7 +771,7 @@ export const projects: Project[] = [
             sub: "React",
             role: "회원가입, 지도, 소개 페이지를 보여 준다.",
             tech: ["React", "TypeScript", "Vite", "네이버 지도 API"],
-            concerns: ["API를 같은 주소로 전달해, 로그인 쿠키를 다른 사이트에 열어 둘 필요가 없게 했다."],
+            concerns: ["화면과 API를 같은 주소로 연결해, 로그인 쿠키가 다른 사이트로 나가지 않게 했다."],
           },
           {
             id: "admin",
@@ -960,8 +960,8 @@ export const projects: Project[] = [
         "미용 · 위탁관리업은 원본 주소의 번지가 가려져 있어 정확한 주소를 보여 줄 수 없다",
       ],
       learnings: [
-        "지표는 보여 주는 것보다 무엇을 센 값인지 맞추는 일이 먼저였다",
-        "팀 프로젝트에서는 한 기능의 오류가 다른 기능까지 막지 않게 나누는 일이 중요했다",
+        "지표를 화면에 그리기 전에, 무엇을 센 값인지부터 맞춰야 했다",
+        "외부 서비스는 언제든 실패할 수 있어, 한 곳의 오류가 다른 기능까지 막지 않게 나눠야 했다",
       ],
     },
   },
