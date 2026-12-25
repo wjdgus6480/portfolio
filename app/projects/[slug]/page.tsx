@@ -21,6 +21,7 @@ import {
   RoadmapList,
   ScreenGallery,
   TestingBlock,
+  WideScreens,
 } from "@/components/project/MarketingBlocks";
 import { ProjectHeader } from "@/components/project/ProjectHeader";
 import { PageTransition } from "@/components/ui/PageTransition";
@@ -62,6 +63,7 @@ const detailSections: { title: string; render: (project: Project) => React.React
   { title: "이렇게 써요", render: (p) => p.detail?.flow?.length && <FlowSteps steps={p.detail.flow} /> },
   { title: "AI가 만든 결과물", render: (p) => p.detail?.aiOutput && <AiOutputBlock output={p.detail.aiOutput} /> },
   { title: "실제 화면", render: (p) => p.detail?.screens?.length && <ScreenGallery screens={p.detail.screens} /> },
+  { title: "운영 화면", render: (p) => p.detail?.wideScreens?.length && <WideScreens screens={p.detail.wideScreens} /> },
   { title: "접근 방식", render: (p) => list(p.detail?.approach) },
   { title: "주요 기능", render: (p) => list(p.highlights) },
   { title: "성장 퍼널 · AARRR", render: (p) => p.detail?.funnel && <FunnelTable funnel={p.detail.funnel} /> },

@@ -20,6 +20,8 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+새 작업 폴더(git worktree)에는 `.env.local`이 없어서 모든 페이지가 500 오류를 냅니다. 화면만 확인할 때는 빌드와 실행 전에 `NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:9`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=local-dummy`를 넣으세요. 관리자 로그인은 되지 않습니다.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

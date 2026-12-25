@@ -287,6 +287,34 @@ function OutputFigure({ image, label }: { image: Detail["aiOutput"]["result"]; l
   );
 }
 
+/** PC 화면 캡처: 한 줄에 하나씩. 좁은 화면에서는 글자가 읽히도록 이미지만 옆으로 밀어 본다 */
+export function WideScreens({ screens }: { screens: Detail["wideScreens"] }) {
+  return (
+    <div className="space-y-6">
+      {screens.map((image) => (
+        <figure key={image.src} className="min-w-0">
+          <div
+            tabIndex={0}
+            role="group"
+            aria-label={image.caption}
+            className="overflow-x-auto rounded-xl border border-border"
+          >
+            <Image
+              src={image.src}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
+              sizes="(min-width: 1024px) 960px, 800px"
+              className="h-auto w-full min-w-[800px]"
+            />
+          </div>
+          <figcaption className="mt-2 text-sm text-muted">{image.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 /** 추후 계획: 번호 매긴 짧은 카드 */
 export function RoadmapList({ steps }: { steps: Detail["roadmap"] }) {
   return (

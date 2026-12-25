@@ -83,6 +83,8 @@ export type ProjectDetail = {
   flow?: string[];
   /** 실제 화면 캡처. src는 public/ 기준 경로, 세로형 모바일 화면 기준 */
   screens?: { src: string; alt: string; caption: string }[];
+  /** PC 화면 캡처(관리자 화면 등). 가로형이라 screens와 따로 둔다. */
+  wideScreens?: OutputImage[];
   /** 처리 파이프라인 단계 (화살표로 이어서 표시) */
   architecture?: string[];
   /** 누를 수 있는 시스템 구조도. troubleshooting과 node id로 연결된다. */
