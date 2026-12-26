@@ -1,5 +1,5 @@
 /** operating = 공개 배포는 아니지만 실제 업무에 매일 쓰는 상태 */
-export type ProjectStatus = "live" | "in-progress" | "operating" | "archived";
+export type ProjectStatus = "live" | "pilot" | "in-progress" | "operating" | "archived";
 
 export type ProjectKind = "web" | "ai";
 
@@ -49,6 +49,30 @@ export type SystemDiagram = {
   feed?: { label: string; nodes: string[]; up: string; protocol?: string };
 };
 
+/** 실행 단계를 맡는 주체: person 사람 · rule 정해진 규칙의 프로그램 · ai AI 모델 · service 외부 서비스 */
+export type RunLane = "person" | "rule" | "ai" | "service";
+
+/** 일 하나가 실행되는 순서. 실제 코드의 순서와 조건만 쓰고, 어디까지 실행해 봤는지 state에 밝힌다. */
+export type RunScenario = {
+  id: string;
+  label: string;
+  summary: string;
+  state: string;
+  steps: {
+    id: string;
+    lane: RunLane;
+    label: string;
+    /** 실제로 맡는 도구나 사람 */
+    by: string;
+    /** 언제 시작하나 · 무엇을 하나 · 언제 멈추나 */
+    starts: string;
+    does: string;
+    stops: string;
+    /** 다음 단계로 넘기는 것 (12자 안팎). 마지막 단계는 끝나면 남는 것을 문장으로 쓴다 */
+    gives: string;
+  }[];
+};
+
 /** 트러블슈팅 한 건. node는 SystemDiagram의 구성 요소 id로, 구조도와 서로 연결된다. */
 export type TroubleCase = {
   id: string;
@@ -87,6 +111,8 @@ export type ProjectDetail = {
   wideScreens?: OutputImage[];
   /** 처리 파이프라인 단계 (화살표로 이어서 표시) */
   architecture?: string[];
+  /** 일 하나가 실행되는 순서를 단계별로 보여 주는 흐름도 */
+  runFlows?: RunScenario[];
   /** 누를 수 있는 시스템 구조도. troubleshooting과 node id로 연결된다. */
   system?: SystemDiagram;
   /** 문제 → 원인 → 해결 → 재발 방지. 근거(커밋 · 문서)가 있는 사례만 쓴다. */
@@ -150,6 +176,8 @@ export type Project = {
   period?: string;
   /** src는 public/ 기준 경로. 예: "/projects/link.png" */
   image?: { src: string; alt: string };
+  /** 홈 카드 미리보기만을 위한 실제 화면 캡처 (뒤 · 앞 두 장). 상세 화면 캡처나 AI 결과물이 없을 때 쓴다 */
+  preview?: { src: string; alt: string; width: number; height: number }[];
   /** 상세 헤더에서 넘겨 보는 화면 사진 (16:9). 있으면 image 대신 표시된다. */
   gallery?: { src: string; alt: string; caption: string }[];
   /**

@@ -7,7 +7,8 @@ type Shot = { src: string; alt: string; width?: number; height?: number };
  * 카드 위쪽 미리보기: 상세 페이지에 이미 있는 실제 화면 캡처만 쓴다.
  * - 모바일 화면 캡처(detail.screens)가 있으면 두 장을 겹쳐 세운다
  * - 없으면 AI 결과물 이미지(detail.aiOutput)를 겹쳐 놓는다
- * - 둘 다 없으면 아무것도 그리지 않는다 (가짜 화면을 만들지 않는다)
+ * - 그것도 없으면 preview에 적어 둔 실제 화면 캡처를 쓴다
+ * - 셋 다 없으면 아무것도 그리지 않는다 (가짜 화면을 만들지 않는다)
  */
 function pickShots(project: Project): { layout: "portrait" | "landscape"; shots: Shot[] } | null {
   const screens = project.detail?.screens;
@@ -15,6 +16,8 @@ function pickShots(project: Project): { layout: "portrait" | "landscape"; shots:
 
   const output = project.detail?.aiOutput;
   if (output) return { layout: "landscape", shots: [output.more?.[0] ?? output.result, output.result] };
+
+  if (project.preview?.length) return { layout: "landscape", shots: project.preview };
 
   return null;
 }

@@ -27,6 +27,7 @@ import { ProjectHeader } from "@/components/project/ProjectHeader";
 import { PageTransition } from "@/components/ui/PageTransition";
 import { TechList } from "@/components/ui/TechTag";
 import { DecisionAccordion } from "@/components/project/DecisionAccordion";
+import { RunFlow } from "@/components/project/RunFlow";
 import { SystemExplorer } from "@/components/project/SystemExplorer";
 
 export const dynamicParams = false;
@@ -60,6 +61,7 @@ const detailSections: { title: string; render: (project: Project) => React.React
   { title: "문제", render: (p) => list(p.detail?.problem) },
   { title: "배경", render: (p) => list(p.detail?.background) },
   { title: "해결", render: (p) => list(p.detail?.solution) },
+  { title: "이렇게 연결되어 실행됩니다", render: (p) => p.detail?.runFlows?.length && <RunFlow scenarios={p.detail.runFlows} /> },
   { title: "이렇게 씁니다", render: (p) => p.detail?.flow?.length && <FlowSteps steps={p.detail.flow} /> },
   { title: "AI가 만든 결과물", render: (p) => p.detail?.aiOutput && <AiOutputBlock output={p.detail.aiOutput} /> },
   { title: "실제 화면", render: (p) => p.detail?.screens?.length && <ScreenGallery screens={p.detail.screens} /> },

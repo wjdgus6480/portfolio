@@ -21,7 +21,7 @@ const cut = /[가-힣'")](?<!니다)(?<!세요)\. /;
 const sentenceKeys = new Set([
   "summary", "aiRole", "highlights", "overview", "background", "customer", "company", "limit", "insight", "before", "after",
   "desc", "why", "role", "concerns", "symptom", "cause", "fix", "prevent", "results", "implementation", "items", "limits",
-  "learnings", "reason", "use",
+  "learnings", "reason", "use", "starts", "does", "stops", "state",
 ]);
 
 const errors = [];

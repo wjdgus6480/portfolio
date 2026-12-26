@@ -2,6 +2,7 @@ import type { ProjectStatus } from "@/content/types";
 
 const labels: Record<ProjectStatus, string> = {
   live: "운영 중",
+  pilot: "시험 운영 중",
   "in-progress": "개발 중",
   operating: "운영 중",
   archived: "보관",
@@ -9,6 +10,7 @@ const labels: Record<ProjectStatus, string> = {
 
 const tones: Record<ProjectStatus, string> = {
   live: "bg-success-soft text-success",
+  pilot: "bg-accent-soft text-accent",
   "in-progress": "bg-accent-soft text-accent",
   operating: "bg-success-soft text-success",
   archived: "bg-surface-weak text-subtle",

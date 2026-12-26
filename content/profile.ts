@@ -107,10 +107,11 @@ export const profile: Profile = {
             { name: "Report Generation" },
             { name: "Human-in-the-loop Design" },
           ],
-          // projects.ts의 GAS · Genloom tech에 있는 것만
+          // projects.ts의 AX 업무 운영 시스템 · GAS · Genloom tech에 있는 것만
           tech: [
             "Google Apps Script",
             "Python",
+            "n8n",
             "NVIDIA API (LLM)",
             "Claude API",
             "YouTube Data API",
@@ -119,6 +120,11 @@ export const profile: Profile = {
             "Google Slides",
           ],
           projects: [
+            {
+              // 근거: projects.ts ax-operations runFlows · system
+              slug: "ax-operations",
+              contributions: ["할 일 접수부터 제작 · 검사 · 승인 · 발행 · 보고까지 업무 재설계", "사람 · 규칙 · AI가 맡을 일을 나누고 승인 지점 설계", "실패 · 중복 · 메모리 부족에서 멈추는 조건 구현"],
+            },
             {
               slug: "gas-automation",
               contributions: ["AI 분석 결과로 슬라이드 · PDF · PPTX 리포트 자동 생성", "리포트를 첨부해 메일로 자동 전달", "AI 답을 형식 검사한 뒤에만 문서화"],
