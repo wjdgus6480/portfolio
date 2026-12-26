@@ -3,6 +3,13 @@ export type ProjectStatus = "live" | "pilot" | "in-progress" | "operating" | "ar
 
 export type ProjectKind = "web" | "ai";
 
+/** alt는 그림 전체를 설명하는 문장. 숫자는 근거가 있는 값만 쓰고, 가상 자료면 note에 밝힌다 */
+export type ProjectCover = { alt: string } & (
+  | { type: "steps"; steps: { icon: "person" | "rule" | "ai" | "approve"; label: string; sub: string }[] }
+  | { type: "compare"; title: string; rows: { label: string; value: string; amount: number }[] }
+  | { type: "bars"; title: string; note: string; values: number[] }
+);
+
 export type ProjectLinks = {
   github?: string;
   demo?: string;
@@ -186,6 +193,8 @@ export type Project = {
   period?: string;
   /** src는 public/ 기준 경로. 예: "/projects/link.png" */
   image?: { src: string; alt: string };
+  /** 홈 카드 위쪽 그림을 캡처 대신 도식 · 숫자 · 차트로 그린다. 있으면 preview보다 먼저 쓴다 */
+  cover?: ProjectCover;
   /** 홈 카드 미리보기만을 위한 실제 화면 캡처 (뒤 · 앞 두 장). 상세 화면 캡처나 AI 결과물이 없을 때 쓴다 */
   preview?: { src: string; alt: string; width: number; height: number }[];
   /** 상세 헤더에서 넘겨 보는 화면 사진 (16:9). 있으면 image 대신 표시된다. */

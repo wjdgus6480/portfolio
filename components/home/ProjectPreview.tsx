@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Project } from "@/content/types";
+import { ProjectCover } from "./ProjectCover";
 
 type Shot = { src: string; alt: string; width?: number; height?: number };
 
@@ -8,7 +9,8 @@ type Shot = { src: string; alt: string; width?: number; height?: number };
  * - 모바일 화면 캡처(detail.screens)가 있으면 두 장을 겹쳐 세운다
  * - 없으면 AI 결과물 이미지(detail.aiOutput)를 겹쳐 놓는다
  * - 그것도 없으면 preview에 적어 둔 실제 화면 캡처를 쓴다
- * - 셋 다 없으면 아무것도 그리지 않는다 (가짜 화면을 만들지 않는다)
+ * - cover가 있으면 캡처 대신 ProjectCover가 도식 · 숫자 · 차트를 그린다
+ * - 모두 없으면 아무것도 그리지 않는다 (가짜 화면을 만들지 않는다)
  */
 function pickShots(project: Project): { layout: "portrait" | "landscape"; shots: Shot[] } | null {
   const screens = project.detail?.screens;
@@ -23,6 +25,7 @@ function pickShots(project: Project): { layout: "portrait" | "landscape"; shots:
 }
 
 export function ProjectPreview({ project }: { project: Project }) {
+  if (project.cover) return <ProjectCover cover={project.cover} />;
   const picked = pickShots(project);
   if (!picked) return null;
   const [back, front] = picked.shots.length > 1 ? picked.shots : [null, picked.shots[0]];

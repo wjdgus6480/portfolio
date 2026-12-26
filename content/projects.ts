@@ -1110,10 +1110,16 @@ export const projects: Project[] = [
     category: "1인 사업 AX",
     featured: true,
     mark: "AX",
-    preview: [
-      { src: "/projects/ax-operations/02-architecture.png", alt: "AX 업무 운영 시스템 구조도", width: 1278, height: 746 },
-      { src: "/projects/ax-operations/01-run-flow.png", alt: "영상 발행이 사람, 프로그램, 외부 서비스로 이어지는 실행 흐름", width: 1278, height: 746 },
-    ],
+    cover: {
+      type: "steps",
+      alt: "사람이 할 일을 정하고, 규칙이 확인하고, AI가 만들고, 사람이 승인하는 순서",
+      steps: [
+        { icon: "person", label: "사람", sub: "할 일 결정" },
+        { icon: "rule", label: "규칙", sub: "순서 · 검사" },
+        { icon: "ai", label: "AI", sub: "초안 · 그림" },
+        { icon: "approve", label: "승인", sub: "사람이 확인" },
+      ],
+    },
     summary: "혼자 하던 기획 · 제작 · 검수 · 발행을 AI 직원과 자동화에 나누고, 중요한 결정만 사람이 하도록 다시 설계한 업무 시스템입니다",
     aiRole: "AI는 초안과 그림만 만들고, 순서와 검사는 규칙이, 승인은 사람이 맡습니다",
     tech: ["Python", "SQLite", "n8n", "Qwen (로컬 LLM)", "ComfyUI", "Qwen3-TTS", "Claude Code", "RAG (bge-m3)", "YouTube Data API", "Instagram API", "Google Sheets"],
@@ -1522,10 +1528,16 @@ export const projects: Project[] = [
     category: "로컬 AI 운영",
     featured: true,
     mark: "LLM",
-    preview: [
-      { src: "/projects/local-llm/02-architecture.png", alt: "로컬 LLM 운영 환경 구조도", width: 1278, height: 746 },
-      { src: "/projects/local-llm/01-improvements.png", alt: "로컬 LLM을 고쳐 온 과정: 문제, 바꾼 것, 결과", width: 1278, height: 746 },
-    ],
+    // 근거: mkt_pipeline/README.md 개선 기록 (바꾸기 전 1회, 바꾼 뒤 4회). 막대 길이는 가장 느린 109초 기준
+    cover: {
+      type: "compare",
+      alt: "글쓰기 한 번에 걸린 시간이 267초에서 80~109초로 줄었습니다",
+      title: "로컬 AI가 초안을 이어 쓰는 시간",
+      rows: [
+        { label: "고치기 전", value: "267초", amount: 267 },
+        { label: "고친 뒤", value: "80~109초", amount: 109 },
+      ],
+    },
     summary: "글쓰기와 문서 검색을 외부 AI 서버로 보내지 않고 내 PC 안에서 처리하도록, 언어 모델을 설치하고 측정하며 고쳐 온 운영 환경입니다",
     aiRole: "AI는 글 초안과 문서 요약을 맡고, 형식 검사와 메모리 확인은 규칙이 맡습니다",
     tech: ["Qwen (로컬 LLM)", "Basalt", "llama.cpp", "RAG (bge-m3)", "Python", "TypeScript", "PowerShell", "SQLite", "Claude Code"],
@@ -1641,10 +1653,14 @@ export const projects: Project[] = [
     tech: ["Python", "PySide6", "SQLite", "KB증권 Open API", "키움증권 REST API", "pandas", "PyInstaller"],
     status: "operating",
     period: "2026.08 –",
-    preview: [
-      { src: "/projects/dividend-manager/02-dividends.webp", alt: "배당금 화면: 세전과 세후 금액, 배당 내역, 월별 차트 (가상 자료)", width: 1500, height: 940 },
-      { src: "/projects/dividend-manager/01-dashboard.webp", alt: "대시보드 화면: 평가금액, 예상 배당, 월별 입금 명세 (가상 자료)", width: 1500, height: 940 },
-    ],
+    // 값은 가상 자료로 찍은 배당금 화면(02-dividends)의 월별 차트와 같다
+    cover: {
+      type: "bars",
+      alt: "1월부터 12월까지 월별 배당을 보여 주는 막대 차트 (가상 자료)",
+      title: "월별로 받은 배당",
+      note: "가상 자료",
+      values: [88, 57, 100, 88, 57, 100, 88, 57, 100, 88, 57, 100],
+    },
     highlights: [
       "KB증권과 키움증권에서 보유 종목, 거래 내역, 배당 입금을 불러옵니다",
       "새로 들어올 내용과 겹치는 내용을 먼저 보여 주고, 확인한 것만 저장합니다",
