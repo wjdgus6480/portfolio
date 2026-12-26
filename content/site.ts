@@ -21,8 +21,8 @@ export const workGroups = [
   {
     kind: "ai",
     part: "PART 2 · 업무 자동화",
-    title: "직접 운영하는 AI 업무 자동화",
-    description: "생성형 AI와 에이전트를 직접 설계해 실제 업무에 쓰고 있습니다",
+    title: "직접 만들고 쓰는 AI 업무 자동화",
+    description: "생성형 AI를 제 업무에 연결해 쓰면서 고치고 있습니다. 운영 단계는 카드마다 표시했습니다",
   },
 ] as const;
 

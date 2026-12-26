@@ -9,13 +9,15 @@ import {
   AiOutputBlock,
   AiUsageGrid,
   BeforeAfterBlock,
+  BriefGrid,
+  DemoVideo,
   DecisionList,
   FlowSteps,
   FunnelTable,
   LabeledList,
   MarketAnalysisBlock,
   MetricStrip,
-  ModelEvalTable,
+  ImprovementSteps, ModelEvalTable, ReadinessList,
   PipelineChain,
   ReferenceList,
   RoadmapList,
@@ -27,6 +29,7 @@ import { ProjectHeader } from "@/components/project/ProjectHeader";
 import { PageTransition } from "@/components/ui/PageTransition";
 import { TechList } from "@/components/ui/TechTag";
 import { DecisionAccordion } from "@/components/project/DecisionAccordion";
+import { RunFlow } from "@/components/project/RunFlow";
 import { SystemExplorer } from "@/components/project/SystemExplorer";
 
 export const dynamicParams = false;
@@ -52,6 +55,7 @@ export async function generateMetadata(
  */
 const detailSections: { title: string; render: (project: Project) => React.ReactNode }[] = [
   { title: "모델 선정 실험", render: (p) => p.detail?.modelEval && <ModelEvalTable data={p.detail.modelEval} /> },
+  { title: "나와 AI의 역할", render: (p) => p.detail?.ownership?.length && <LabeledList rows={p.detail.ownership} /> },
   { title: "사용한 기술", render: (p) => p.tech?.length && <TechList items={p.tech} /> },
   { title: "한눈에 보기", render: (p) => list(p.detail?.overview) },
   { title: "누구를 위해, 무엇을", render: (p) => p.detail?.target?.length && <LabeledList rows={p.detail.target} /> },
@@ -60,6 +64,9 @@ const detailSections: { title: string; render: (project: Project) => React.React
   { title: "문제", render: (p) => list(p.detail?.problem) },
   { title: "배경", render: (p) => list(p.detail?.background) },
   { title: "해결", render: (p) => list(p.detail?.solution) },
+  { title: "이렇게 고쳐 왔습니다", render: (p) => p.detail?.improvements?.length && <ImprovementSteps items={p.detail.improvements} /> },
+  { title: "이렇게 연결되어 실행됩니다", render: (p) => p.detail?.runFlows?.length && <RunFlow scenarios={p.detail.runFlows} /> },
+  { title: "1분 시연", render: (p) => p.detail?.video && <DemoVideo video={p.detail.video} /> },
   { title: "이렇게 씁니다", render: (p) => p.detail?.flow?.length && <FlowSteps steps={p.detail.flow} /> },
   { title: "AI가 만든 결과물", render: (p) => p.detail?.aiOutput && <AiOutputBlock output={p.detail.aiOutput} /> },
   { title: "실제 화면", render: (p) => p.detail?.screens?.length && <ScreenGallery screens={p.detail.screens} /> },
@@ -80,6 +87,7 @@ const detailSections: { title: string; render: (project: Project) => React.React
   { title: "구현", render: (p) => list(p.detail?.implementation) },
   { title: "테스트와 품질", render: (p) => p.detail?.testing && <TestingBlock testing={p.detail.testing} /> },
   { title: "참고 자료와 활용 방법", render: (p) => p.detail?.references?.length && <ReferenceList items={p.detail.references} /> },
+  { title: "회사 내부망에서 쓴다면", render: (p) => p.detail?.readiness?.length && <ReadinessList items={p.detail.readiness} /> },
   { title: "한계와 다음 단계", render: (p) => list(p.detail?.limits) },
   { title: "배운 점", render: (p) => list(p.detail?.learnings) },
   { title: "앞으로의 계획", render: (p) => p.detail?.roadmap?.length && <RoadmapList steps={p.detail.roadmap} /> },
@@ -111,6 +119,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
   const filledSections = detailSections
     .map(({ title, render }) => ({ title, content: render(project) }))
     .filter((section) => section.content);
+  const brief = project.detail?.brief;
   const metrics = project.detail?.metrics;
   const aiUsage = project.detail?.aiUsage;
 
@@ -119,6 +128,12 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
       <article className="pb-10 pt-8 md:pb-14 md:pt-10">
         <Container>
           <ProjectHeader project={project} />
+
+          {brief?.length ? (
+            <div className="reveal mt-8">
+              <BriefGrid items={brief} />
+            </div>
+          ) : null}
 
           {metrics?.length ? (
             <div className="reveal mt-8">

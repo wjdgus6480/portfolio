@@ -41,6 +41,11 @@ export const profile: Profile = {
               contributions: ["이메일 · 카카오 · 구글 회원 인증", "공공데이터 5개 업종 수집과 주변 검색", "관리자 성장 분석 API와 캐시"],
             },
             {
+              // 근거: projects.ts dividend-manager system · troubleshooting
+              slug: "dividend-manager",
+              contributions: ["KB증권 · 키움증권 API 연동", "SQLite 데이터 구조와 중복 확인", "실제 배당과 예상 배당 분리"],
+            },
+            {
               slug: "gas-automation",
               contributions: ["YouTube · NVIDIA REST API 연동", "응답 데이터 파싱 · 검증 후 시트 저장", "동시 실행 잠금 · 실행 결과 기록"],
             },
@@ -107,10 +112,13 @@ export const profile: Profile = {
             { name: "Report Generation" },
             { name: "Human-in-the-loop Design" },
           ],
-          // projects.ts의 GAS · Genloom tech에 있는 것만
+          // projects.ts의 AX 업무 운영 시스템 · 로컬 LLM · GAS · Genloom tech에 있는 것만
           tech: [
             "Google Apps Script",
             "Python",
+            "n8n",
+            "Qwen (로컬 LLM)",
+            "RAG (bge-m3)",
             "NVIDIA API (LLM)",
             "Claude API",
             "YouTube Data API",
@@ -119,6 +127,16 @@ export const profile: Profile = {
             "Google Slides",
           ],
           projects: [
+            {
+              // 근거: projects.ts ax-operations runFlows · system
+              slug: "ax-operations",
+              contributions: ["할 일 접수부터 제작 · 검사 · 승인 · 발행 · 보고까지 업무 재설계", "사람 · 규칙 · AI가 맡을 일을 나누고 승인 지점 설계", "실패 · 중복 · 메모리 부족에서 멈추는 조건 구현"],
+            },
+            {
+              // 근거: projects.ts local-llm improvements · modelEval · troubleshooting
+              slug: "local-llm",
+              contributions: ["12GB GPU에서 35B 모델 실행 환경 구성과 설정 비교", "문서 검색과 출처 표시", "실제 오류를 자동 시험으로 남겨 재발 방지"],
+            },
             {
               slug: "gas-automation",
               contributions: ["AI 분석 결과로 슬라이드 · PDF · PPTX 리포트 자동 생성", "리포트를 첨부해 메일로 자동 전달", "AI 답을 형식 검사한 뒤에만 문서화"],
@@ -194,7 +212,7 @@ export const profile: Profile = {
       },
       {
         title: "되돌리기 어려운 결정은 사람이 합니다",
-        desc: "자동 발행은 일부러 만들지 않았습니다. AI는 발행 직전까지, 발행 버튼은 사람이 누릅니다.",
+        desc: "블로그 글은 사람이 직접 발행하고, 영상은 사람이 확인한 것만 정한 시각에 공개합니다. 확인하지 않은 결과물은 나가지 않습니다.",
       },
     ],
     // 단계 설명은 design-theme SKILL.md §17의 개발 방식 정의를 따른다.
