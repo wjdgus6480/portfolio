@@ -105,6 +105,10 @@ export type ProjectDetail = {
   aiUsage?: { title: string; desc: string }[];
   /** 모델 선정 실험 결과 표. 근거 문서가 있는 실험만 쓴다. */
   modelEval?: { rows: { model: string; result: string; adopted?: boolean; reason: string }[]; note?: string };
+  /** 고쳐 온 과정을 순서대로. 측정 기록이 있는 것만 쓴다 */
+  improvements?: { title: string; problem: string; change: string; result: string }[];
+  /** 다른 환경(회사 내부망 등)에서 필요한 것과 비교. todo에는 아직 해보지 않은 것을 숨기지 않고 적는다 */
+  readiness?: { need: string; done: string; todo: string }[];
   /** 타깃·목표. 예: { label: "타깃", value: "..." } */
   target?: { label: string; value: string }[];
   market?: MarketAnalysis;

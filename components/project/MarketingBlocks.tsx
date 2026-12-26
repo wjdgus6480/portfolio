@@ -432,3 +432,56 @@ function BulletList({ items }: { items: string[] }) {
     </ul>
   );
 }
+
+/** 고쳐 온 과정: 문제 → 바꾼 것 → 결과를 순서대로 */
+export function ImprovementSteps({ items }: { items: Detail["improvements"] }) {
+  return (
+    <ol className="space-y-3">
+      {items.map(({ title, problem, change, result }, i) => (
+        <li key={title} className={`${card} p-5 md:p-6`}>
+          <h3 className="flex items-center gap-2 font-bold tracking-tight">
+            <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-bold text-accent">
+              {i + 1}
+            </span>
+            {title}
+          </h3>
+          <dl className="mt-3 grid gap-3 text-[15px] leading-relaxed md:grid-cols-3 md:gap-5">
+            {[
+              ["문제", problem],
+              ["바꾼 것", change],
+              ["결과", result],
+            ].map(([label, text]) => (
+              <div key={label}>
+                <dt className={cardHead}>{label}</dt>
+                <dd className={label === "결과" ? "font-medium" : "text-muted"}>{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** 필요한 것마다 해본 것과 아직 해보지 않은 것을 나란히 */
+export function ReadinessList({ items }: { items: Detail["readiness"] }) {
+  return (
+    <ul className="space-y-3">
+      {items.map(({ need, done, todo }) => (
+        <li key={need} className={`${card} p-5 md:p-6`}>
+          <h3 className="font-bold tracking-tight">{need}</h3>
+          <dl className="mt-3 grid gap-3 text-[15px] leading-relaxed md:grid-cols-2 md:gap-5">
+            <div>
+              <dt className={cardHead}>해본 것</dt>
+              <dd>{done}</dd>
+            </div>
+            <div>
+              <dt className="text-[13px] font-bold text-subtle">아직 해보지 않은 것</dt>
+              <dd className="text-muted">{todo}</dd>
+            </div>
+          </dl>
+        </li>
+      ))}
+    </ul>
+  );
+}

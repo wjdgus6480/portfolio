@@ -112,11 +112,13 @@ export const profile: Profile = {
             { name: "Report Generation" },
             { name: "Human-in-the-loop Design" },
           ],
-          // projects.ts의 AX 업무 운영 시스템 · GAS · Genloom tech에 있는 것만
+          // projects.ts의 AX 업무 운영 시스템 · 로컬 LLM · GAS · Genloom tech에 있는 것만
           tech: [
             "Google Apps Script",
             "Python",
             "n8n",
+            "Qwen (로컬 LLM)",
+            "RAG (bge-m3)",
             "NVIDIA API (LLM)",
             "Claude API",
             "YouTube Data API",
@@ -129,6 +131,11 @@ export const profile: Profile = {
               // 근거: projects.ts ax-operations runFlows · system
               slug: "ax-operations",
               contributions: ["할 일 접수부터 제작 · 검사 · 승인 · 발행 · 보고까지 업무 재설계", "사람 · 규칙 · AI가 맡을 일을 나누고 승인 지점 설계", "실패 · 중복 · 메모리 부족에서 멈추는 조건 구현"],
+            },
+            {
+              // 근거: projects.ts local-llm improvements · modelEval · troubleshooting
+              slug: "local-llm",
+              contributions: ["12GB GPU에서 35B 모델 실행 환경 구성과 설정 비교", "문서 검색과 출처 표시", "실제 오류를 자동 시험으로 남겨 재발 방지"],
             },
             {
               slug: "gas-automation",

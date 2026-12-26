@@ -6,7 +6,7 @@ import type { SkillCategory } from "./types";
  * 이름이 projects.ts의 tech 문자열과 정확히 같아야 "→ 사용 프로젝트"가 연결된다.
  */
 export const skills: SkillCategory[] = [
-  { name: "AI / Agent", items: ["Claude Code", "NVIDIA API (LLM)"] },
+  { name: "AI / Agent", items: ["Claude Code", "Qwen (로컬 LLM)", "RAG (bge-m3)", "NVIDIA API (LLM)"] },
   {
     name: "Software Development",
     items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Git"],
