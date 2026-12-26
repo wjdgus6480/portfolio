@@ -1110,17 +1110,10 @@ export const projects: Project[] = [
     category: "1인 사업 AX",
     featured: true,
     logo: { src: "/projects/ax-operations-logo.svg", alt: "AX 업무 운영 시스템 아이콘" },
-    cover: {
-      type: "steps",
-      title: "업무 한 건이 지나가는 순서",
-      alt: "사람이 할 일을 정하고, 규칙이 확인하고, AI가 만들고, 사람이 승인하는 순서",
-      steps: [
-        { icon: "person", label: "사람", sub: "할 일 결정" },
-        { icon: "rule", label: "규칙", sub: "순서 · 검사" },
-        { icon: "ai", label: "AI", sub: "초안 · 그림" },
-        { icon: "approve", label: "승인", sub: "사람이 확인" },
-      ],
-    },
+    preview: [
+      { src: "/projects/ax-operations/card-studio.webp", alt: "영상 만들기 화면: 대본을 고르고 재료를 넣는 순서", width: 960, height: 600 },
+      { src: "/projects/ax-operations/card-office.webp", alt: "AI 직원들이 책상에서 일하는 가상 사무실 화면", width: 960, height: 600 },
+    ],
     summary: "혼자 하던 기획 · 제작 · 검수 · 발행을 AI 직원과 자동화에 나누고, 중요한 결정만 사람이 하도록 다시 설계한 업무 시스템입니다",
     aiRole: "AI는 초안과 그림만 만들고, 순서와 검사는 규칙이, 승인은 사람이 맡습니다",
     tech: ["Python", "SQLite", "n8n", "Qwen (로컬 LLM)", "ComfyUI", "Qwen3-TTS", "Claude Code", "RAG (bge-m3)", "YouTube Data API", "Instagram API", "Google Sheets"],
@@ -1533,17 +1526,10 @@ export const projects: Project[] = [
     category: "로컬 AI 운영",
     featured: true,
     logo: { src: "/projects/local-llm-logo.svg", alt: "로컬 LLM 운영 환경 아이콘" },
-    // 근거: 대화 기록 2026-12-14 비교 (같은 과제 8번씩, 반복 억제 설정 1.5 → 0)
-    cover: {
-      type: "compare",
-      alt: "한국어 글에 중국어가 섞인 횟수가 8번 중 7번에서 3번으로 줄었습니다",
-      title: "중국어가 섞인 횟수",
-      note: "같은 과제 8번씩",
-      rows: [
-        { label: "설정을 고치기 전", value: "7번", amount: 7 },
-        { label: "고친 뒤", value: "3번", amount: 3 },
-      ],
-    },
+    preview: [
+      { src: "/projects/local-llm/card-map.webp", alt: "AI 직원의 오류 종류를 실행 회차별로 표시한 오류 지도", width: 960, height: 600 },
+      { src: "/projects/local-llm/card-trend.webp", alt: "모델 실행마다 걸린 시간을 표시한 차트", width: 960, height: 600 },
+    ],
     summary: "글쓰기와 문서 검색을 외부 AI 서버로 보내지 않고 내 PC 안에서 처리하도록, 언어 모델을 설치하고 측정하며 고쳐 온 운영 환경입니다",
     aiRole: "AI는 글 초안과 문서 요약을 맡고, 형식 검사와 메모리 확인은 규칙이 맡습니다",
     tech: ["Qwen (로컬 LLM)", "Basalt", "llama.cpp", "RAG (bge-m3)", "Python", "TypeScript", "PowerShell", "SQLite", "Claude Code"],
@@ -1663,14 +1649,11 @@ export const projects: Project[] = [
     tech: ["Python", "PySide6", "SQLite", "KB증권 Open API", "키움증권 REST API", "pandas", "PyInstaller"],
     status: "operating",
     period: "2026.08 –",
-    // 값은 가상 자료로 찍은 배당금 화면(02-dividends)의 월별 차트와 같다
-    cover: {
-      type: "bars",
-      alt: "1월부터 12월까지 월별 배당을 보여 주는 막대 차트 (가상 자료)",
-      title: "월별로 받은 배당",
-      note: "가상 자료",
-      values: [88, 57, 100, 88, 57, 100, 88, 57, 100, 88, 57, 100],
-    },
+    preview: [
+      { src: "/projects/dividend-manager/card-dashboard.webp", alt: "배당 관리 프로그램 대시보드 (가상 자료)", width: 960, height: 600 },
+      { src: "/projects/dividend-manager/card-sector.webp", alt: "보유 비중 도넛 차트 (가상 자료)", width: 960, height: 600 },
+    ],
+    previewNote: "가상 자료",
     highlights: [
       "KB증권과 키움증권에서 보유 종목, 거래 내역, 배당 입금을 불러옵니다",
       "새로 들어올 내용과 겹치는 내용을 먼저 보여 주고, 확인한 것만 저장합니다",
@@ -1767,17 +1750,10 @@ export const projects: Project[] = [
     featured: true,
     summary: "검색 데이터로 기획하고, AI 에이전트가 글 · 이미지 · 검수까지 맡는 콘텐츠 그로스 시스템입니다",
     aiRole: "LLM 멀티 에이전트로 글 · 이미지 · 검토 모델을 분리했습니다",
-    cover: {
-      type: "gates",
-      alt: "단계마다 GREEN, YELLOW, RED로 판정하고 RED면 자동으로 멈춥니다",
-      title: "단계마다 자동 판정",
-      note: "발행은 사람이 결정",
-      gates: [
-        { tone: "green", label: "GREEN", sub: "통과" },
-        { tone: "yellow", label: "YELLOW", sub: "사람이 확인" },
-        { tone: "red", label: "RED", sub: "자동으로 멈춤" },
-      ],
-    },
+    preview: [
+      { src: "/projects/genloom/card-list.webp", alt: "블로그 글마다 발행 상태를 보여 주는 관리 화면", width: 960, height: 600 },
+      { src: "/projects/genloom/02-dividend-chart.png", alt: "시스템이 만든 분기 배당 차트 이미지", width: 1200, height: 700 },
+    ],
     logo: { src: "/projects/genloom-logo.svg", alt: "Genloom 로고" },
     tech: ["Python", "네이버 검색 · 데이터랩 API", "NVIDIA API (LLM)", "Claude Code", "matplotlib", "Playwright", "Vanilla JS 대시보드", "unittest"],
     status: "operating",
@@ -2236,15 +2212,10 @@ export const projects: Project[] = [
     title: "GAS Automation System",
     category: "AI 리포트 자동화",
     featured: true,
-    // Google Apps Script 공식 마크(simple-icons, 브랜드 색 #4285F4)로 만든 아이콘
-    cover: {
-      type: "files",
-      alt: "유튜브 데이터를 AI가 분석해 슬라이드, PDF, PPTX 리포트로 만듭니다",
-      title: "모은 데이터를 리포트로",
-      note: "메일로 전달",
-      from: "AI 분석",
-      files: ["슬라이드", "PDF", "PPTX"],
-    },
+    preview: [
+      { src: "/projects/gas-automation/slide-05.webp", alt: "자동으로 만든 리포트의 시간당 조회수 순위 슬라이드", width: 1440, height: 810 },
+      { src: "/projects/gas-automation/slide-01.webp", alt: "자동으로 만든 유튜브 트렌드 리포트 표지", width: 1440, height: 810 },
+    ],
     logo: { src: "/projects/gas-automation-logo.svg", alt: "Google Apps Script 로고" },
     summary: "API로 모은 데이터를 AI가 분석해 슬라이드 · PDF 리포트로 만들고 메일로 보내는 Google Apps Script 자동화입니다",
     aiRole: "AI는 분석만 — 형식 검사를 통과한 결과만 문서로 만듭니다",

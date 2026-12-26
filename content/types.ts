@@ -3,18 +3,6 @@ export type ProjectStatus = "live" | "pilot" | "in-progress" | "operating" | "ar
 
 export type ProjectKind = "web" | "ai";
 
-/**
- * 홈 카드 도식형 그림. title(왼쪽 위)과 note(오른쪽 위)는 모든 카드가 같은 자리에 쓴다.
- * alt는 그림 전체를 설명하는 문장. 숫자는 근거가 있는 값만 쓰고, 가상 자료면 note에 밝힌다
- */
-export type ProjectCover = { alt: string; title: string; note?: string } & (
-  | { type: "steps"; steps: { icon: "person" | "rule" | "ai" | "approve"; label: string; sub: string }[] }
-  | { type: "compare"; rows: { label: string; value: string; amount: number }[] }
-  | { type: "bars"; values: number[] }
-  | { type: "gates"; gates: { tone: "green" | "yellow" | "red"; label: string; sub: string }[] }
-  | { type: "files"; from: string; files: string[] }
-);
-
 export type ProjectLinks = {
   github?: string;
   demo?: string;
@@ -198,10 +186,10 @@ export type Project = {
   period?: string;
   /** src는 public/ 기준 경로. 예: "/projects/link.png" */
   image?: { src: string; alt: string };
-  /** 홈 카드 위쪽 그림을 캡처 대신 도식 · 숫자 · 차트로 그린다. 있으면 preview보다 먼저 쓴다 */
-  cover?: ProjectCover;
-  /** 홈 카드 미리보기만을 위한 실제 화면 캡처 (뒤 · 앞 두 장, 휴대폰 비율 세로형). 상세 화면 캡처나 AI 결과물이 없을 때 쓴다 */
+  /** 홈 카드 미리보기만을 위한 실제 화면 캡처 (뒤 · 앞 두 장, 세로형은 휴대폰 비율, 가로형은 프로그램 화면이나 결과물). 상세 화면 캡처나 AI 결과물이 없을 때 쓴다 */
   preview?: { src: string; alt: string; width: number; height: number }[];
+  /** 미리보기 위에 붙이는 짧은 표시 (예: 가상 자료) */
+  previewNote?: string;
   /** 상세 헤더에서 넘겨 보는 화면 사진 (16:9). 있으면 image 대신 표시된다. */
   gallery?: { src: string; alt: string; caption: string }[];
   /**
