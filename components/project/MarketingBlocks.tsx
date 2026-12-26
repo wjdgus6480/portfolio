@@ -132,6 +132,40 @@ export function LabeledList({ rows }: { rows: Detail["target"] }) {
   );
 }
 
+/** 첫 화면 요약: 문제 · 내 역할 · 결과 · 한계 */
+export function BriefGrid({ items }: { items: Detail["brief"] }) {
+  return (
+    <dl className="grid gap-3 md:grid-cols-2">
+      {items.map(({ label, value }) => (
+        <div key={label} className="rounded-card border border-border p-5">
+          <dt className="text-[15px] font-bold text-accent">{label}</dt>
+          <dd className="mt-1 leading-relaxed">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** 시연 영상: 누를 때만 내려받아 재생한다 */
+export function DemoVideo({ video }: { video: Detail["video"] }) {
+  return (
+    <figure>
+      <video
+        controls
+        muted
+        playsInline
+        preload="none"
+        poster={video.poster}
+        aria-label={video.label}
+        className="aspect-video w-full rounded-card border border-border bg-surface-weak"
+      >
+        <source src={video.src} type="video/mp4" />
+      </video>
+      <figcaption className="mt-2 text-[15px] text-muted">{video.caption}</figcaption>
+    </figure>
+  );
+}
+
 /** 참고 자료 목록: 이름 · 활용 방법 · 이용 조건 */
 export function ReferenceList({ items }: { items: Detail["references"] }) {
   return (

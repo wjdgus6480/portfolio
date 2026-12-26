@@ -9,6 +9,8 @@ import {
   AiOutputBlock,
   AiUsageGrid,
   BeforeAfterBlock,
+  BriefGrid,
+  DemoVideo,
   DecisionList,
   FlowSteps,
   FunnelTable,
@@ -53,6 +55,7 @@ export async function generateMetadata(
  */
 const detailSections: { title: string; render: (project: Project) => React.ReactNode }[] = [
   { title: "모델 선정 실험", render: (p) => p.detail?.modelEval && <ModelEvalTable data={p.detail.modelEval} /> },
+  { title: "나와 AI의 역할", render: (p) => p.detail?.ownership?.length && <LabeledList rows={p.detail.ownership} /> },
   { title: "사용한 기술", render: (p) => p.tech?.length && <TechList items={p.tech} /> },
   { title: "한눈에 보기", render: (p) => list(p.detail?.overview) },
   { title: "누구를 위해, 무엇을", render: (p) => p.detail?.target?.length && <LabeledList rows={p.detail.target} /> },
@@ -62,6 +65,7 @@ const detailSections: { title: string; render: (project: Project) => React.React
   { title: "배경", render: (p) => list(p.detail?.background) },
   { title: "해결", render: (p) => list(p.detail?.solution) },
   { title: "이렇게 연결되어 실행됩니다", render: (p) => p.detail?.runFlows?.length && <RunFlow scenarios={p.detail.runFlows} /> },
+  { title: "1분 시연", render: (p) => p.detail?.video && <DemoVideo video={p.detail.video} /> },
   { title: "이렇게 씁니다", render: (p) => p.detail?.flow?.length && <FlowSteps steps={p.detail.flow} /> },
   { title: "AI가 만든 결과물", render: (p) => p.detail?.aiOutput && <AiOutputBlock output={p.detail.aiOutput} /> },
   { title: "실제 화면", render: (p) => p.detail?.screens?.length && <ScreenGallery screens={p.detail.screens} /> },
@@ -113,6 +117,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
   const filledSections = detailSections
     .map(({ title, render }) => ({ title, content: render(project) }))
     .filter((section) => section.content);
+  const brief = project.detail?.brief;
   const metrics = project.detail?.metrics;
   const aiUsage = project.detail?.aiUsage;
 
@@ -121,6 +126,12 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
       <article className="pb-10 pt-8 md:pb-14 md:pt-10">
         <Container>
           <ProjectHeader project={project} />
+
+          {brief?.length ? (
+            <div className="reveal mt-8">
+              <BriefGrid items={brief} />
+            </div>
+          ) : null}
 
           {metrics?.length ? (
             <div className="reveal mt-8">

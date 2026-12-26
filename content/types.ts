@@ -95,6 +95,12 @@ export type TroubleCase = {
 export type ProjectDetail = {
   /** 헤더 아래 숫자 띠. 예: { value: "105", label: "자동 테스트" } */
   metrics?: { value: string; label: string }[];
+  /** 첫 화면 요약: 문제 · 내 역할 · 결과 · 한계 */
+  brief?: { label: string; value: string }[];
+  /** 직접 한 일과 AI가 한 일을 나눠 적는다 */
+  ownership?: { label: string; value: string }[];
+  /** 시연 영상. 소리가 없으면 caption에 밝힌다 */
+  video?: { src: string; poster: string; label: string; caption: string };
   /** AI 활용 방식 (3~4개). 헤더·metrics 바로 다음, 첫 화면 안에 표시된다. decisions와 겹치면 요약만 쓴다. */
   aiUsage?: { title: string; desc: string }[];
   /** 모델 선정 실험 결과 표. 근거 문서가 있는 실험만 쓴다. */

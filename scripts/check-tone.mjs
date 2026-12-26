@@ -48,6 +48,11 @@ for (const file of files) {
   visit(source, "");
 }
 
+// 승인한 영상은 예약 공개하므로, 포트폴리오 전체 소개에서 자동 발행이 없다고 쓰면 AX 페이지와 모순된다 (2026-12-27).
+if (/자동 발행(은|이|을) (일부러|없|만들지)/.test(fs.readFileSync(path.join(root, "content/profile.ts"), "utf8"))) {
+  errors.push("content/profile.ts 자동 발행이 없다는 문구가 AX 페이지의 예약 공개와 모순됩니다");
+}
+
 if (errors.length) {
   console.error(`말투 검사: ${errors.length}곳을 "~했습니다 · ~합니다"로 고쳐 주세요.\n${errors.join("\n")}`);
   process.exit(1);
