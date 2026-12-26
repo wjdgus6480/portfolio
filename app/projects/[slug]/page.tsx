@@ -56,11 +56,11 @@ const detailSections: { title: string; render: (project: Project) => React.React
   { title: "한눈에 보기", render: (p) => list(p.detail?.overview) },
   { title: "누구를 위해, 무엇을", render: (p) => p.detail?.target?.length && <LabeledList rows={p.detail.target} /> },
   { title: "3C 분석", render: (p) => p.detail?.market && <MarketAnalysisBlock market={p.detail.market} /> },
-  { title: "이렇게 바뀌어요", render: (p) => p.detail?.beforeAfter && <BeforeAfterBlock data={p.detail.beforeAfter} name={p.title} /> },
+  { title: "이렇게 바뀝니다", render: (p) => p.detail?.beforeAfter && <BeforeAfterBlock data={p.detail.beforeAfter} name={p.title} /> },
   { title: "문제", render: (p) => list(p.detail?.problem) },
   { title: "배경", render: (p) => list(p.detail?.background) },
   { title: "해결", render: (p) => list(p.detail?.solution) },
-  { title: "이렇게 써요", render: (p) => p.detail?.flow?.length && <FlowSteps steps={p.detail.flow} /> },
+  { title: "이렇게 씁니다", render: (p) => p.detail?.flow?.length && <FlowSteps steps={p.detail.flow} /> },
   { title: "AI가 만든 결과물", render: (p) => p.detail?.aiOutput && <AiOutputBlock output={p.detail.aiOutput} /> },
   { title: "실제 화면", render: (p) => p.detail?.screens?.length && <ScreenGallery screens={p.detail.screens} /> },
   { title: "운영 화면", render: (p) => p.detail?.wideScreens?.length && <WideScreens screens={p.detail.wideScreens} /> },
@@ -129,7 +129,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
           {aiUsage?.length ? (
             <section aria-labelledby="ai-usage" className="reveal mt-6">
               <h2 id="ai-usage" className="mb-3 text-[15px] font-bold text-accent">
-                AI를 이렇게 썼어요
+                AI를 이렇게 썼습니다
               </h2>
               <AiUsageGrid items={aiUsage} />
             </section>
@@ -142,7 +142,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
               </DetailSection>
             ))}
             {filledSections.length === 0 && (
-              <p className="py-14 text-subtle">상세 내용을 준비하고 있어요.</p>
+              <p className="py-14 text-subtle">상세 내용을 준비하고 있습니다.</p>
             )}
           </div>
 

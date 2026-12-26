@@ -71,7 +71,7 @@ export function SystemExplorer({ system, cases = [], surface = "weak" }: SystemE
         <span className="inline-flex items-center gap-1">
           <span aria-hidden className="font-bold text-success">↑</span> 응답
         </span>
-        <span>상자를 누르면 하는 일과 해결한 문제가 나와요</span>
+        <span>상자를 누르면 하는 일과 해결한 문제가 나옵니다</span>
       </div>
 
       {/* 아키텍처 */}
@@ -177,7 +177,7 @@ export function SystemExplorer({ system, cases = [], surface = "weak" }: SystemE
       {/* 전체 문제 목록 → 누르면 그 문제가 생긴 상자로 */}
       {cases.length > 0 && (
         <div className="mt-4">
-          <p className="text-sm font-bold text-subtle">해결한 문제 {cases.length}건 — 누르면 아키텍처에서 위치를 보여 줘요</p>
+          <p className="text-sm font-bold text-subtle">해결한 문제 {cases.length}건 — 누르면 아키텍처에서 위치를 보여 줍니다</p>
           <ul className="mt-2 flex flex-wrap gap-1.5">
             {cases.map((item) => (
               <li key={item.id}>

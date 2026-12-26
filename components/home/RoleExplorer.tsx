@@ -149,7 +149,7 @@ export function RoleExplorer({ title, description, roles }: RoleExplorerProps) {
                     </ChipCarousel>
                     {role.competencies.some((item) => item.learned) && (
                       <p className="mt-2 text-[13px] text-subtle">
-                        점선 표시는 학습한 개념이에요. 실제 적용 경험과 구분했어요.
+                        점선 표시는 학습한 개념입니다. 실제 적용 경험과 구분했습니다.
                       </p>
                     )}
                   </dd>
@@ -210,7 +210,7 @@ function RoleProjects({ projects }: { projects: RoleProject[] }) {
               strokeLinecap="round"
             />
           </svg>
-          프로젝트를 누르면 아키텍처와 해결한 문제가 아래에 열려요. 다시 누르면 닫혀요.
+          프로젝트를 누르면 아키텍처와 해결한 문제가 아래에 열립니다. 다시 누르면 닫힙니다.
         </p>
       )}
       <ul className="mt-2.5 grid gap-2 sm:grid-cols-2">

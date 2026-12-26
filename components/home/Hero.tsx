@@ -95,7 +95,7 @@ export function Hero() {
           {hero.commonStack?.length ? (
             <div className="mt-8 md:mt-10">
               <h2 className="text-sm font-bold tracking-[0.08em] text-subtle">TECH STACK</h2>
-              <p className="mt-1 text-[13px] text-subtle">직무와 관계없이 공통으로 사용하는 기술이에요.</p>
+              <p className="mt-1 text-[13px] text-subtle">직무와 관계없이 공통으로 사용하는 기술입니다.</p>
               <ChipCarousel label="TECH STACK" className="mt-3">
                 <TechItems items={hero.commonStack} withIcon />
               </ChipCarousel>

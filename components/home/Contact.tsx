@@ -43,7 +43,7 @@ export function Contact() {
           ))}
         </ul>
       ) : (
-        <p className="mt-10 text-subtle">연락처는 준비 중이에요.</p>
+        <p className="mt-10 text-subtle">연락처는 준비 중입니다.</p>
       )}
     </Section>
   );

@@ -68,14 +68,14 @@ export function About() {
 
       {/* ② 사고방식 지도 */}
       <h3 className="mt-12 text-lg font-bold tracking-tight md:mt-14 md:text-xl">환자를 볼 때와 같은 순서로 문제를 봅니다</h3>
-      <p className="mt-1 text-[13px] text-subtle">단계를 누르면 개발에서는 어떻게 이어지는지 보여 줘요.</p>
+      <p className="mt-1 text-[13px] text-subtle">단계를 누르면 개발에서는 어떻게 이어지는지 보여 줍니다.</p>
       <div className="mt-3">
         <ThinkingMap links={thinking} />
       </div>
 
       {/* ③ 임상에서 가져온 습관 */}
       <h3 className="mt-12 text-lg font-bold tracking-tight md:mt-14 md:text-xl">임상에서 가져온 습관</h3>
-      <p className="mt-1 text-[13px] text-subtle">카드에 마우스를 올리거나 누르면 개발에서는 어떻게 쓰는지 뒤집혀요.</p>
+      <p className="mt-1 text-[13px] text-subtle">카드에 마우스를 올리거나 누르면 개발에서는 어떻게 쓰는지 볼 수 있습니다.</p>
       <div className="mt-3">
         <HabitCards insights={insights} />
       </div>
