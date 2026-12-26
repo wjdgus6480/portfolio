@@ -41,6 +41,11 @@ export const profile: Profile = {
               contributions: ["이메일 · 카카오 · 구글 회원 인증", "공공데이터 5개 업종 수집과 주변 검색", "관리자 성장 분석 API와 캐시"],
             },
             {
+              // 근거: projects.ts dividend-manager system · troubleshooting
+              slug: "dividend-manager",
+              contributions: ["KB증권 · 키움증권 API 연동", "SQLite 데이터 구조와 중복 확인", "실제 배당과 예상 배당 분리"],
+            },
+            {
               slug: "gas-automation",
               contributions: ["YouTube · NVIDIA REST API 연동", "응답 데이터 파싱 · 검증 후 시트 저장", "동시 실행 잠금 · 실행 결과 기록"],
             },
