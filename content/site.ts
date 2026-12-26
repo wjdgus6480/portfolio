@@ -15,14 +15,14 @@ export const workGroups = [
   {
     kind: "web",
     part: "PART 1 · 공개 서비스",
-    title: "AI로 만든 제품, 바로 써볼 수 있어요",
-    description: "누구나 접속해 쓸 수 있는 서비스예요. 혼자 만든 것과 팀에서 함께 만든 것이 있어요",
+    title: "AI로 만든 제품, 바로 써볼 수 있습니다",
+    description: "누구나 접속해 쓸 수 있는 서비스입니다. 혼자 만든 것과 팀에서 함께 만든 것이 있습니다",
   },
   {
     kind: "ai",
     part: "PART 2 · 업무 자동화",
     title: "직접 운영하는 AI 업무 자동화",
-    description: "생성형 AI와 에이전트를 직접 설계해 실제 업무에 쓰고 있어요",
+    description: "생성형 AI와 에이전트를 직접 설계해 실제 업무에 쓰고 있습니다",
   },
 ] as const;
 

@@ -10,7 +10,7 @@ export function Skills() {
   const card = cardTone[sections.skills.tone];
 
   return (
-    <Section {...sections.skills} title="프로젝트에서 쓴 기술이에요">
+    <Section {...sections.skills} title="프로젝트에서 쓴 기술입니다">
       <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {categories.map((category, index) => (
           <Reveal key={category.name} index={index} className={`rounded-card p-6 ${card}`}>
