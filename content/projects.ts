@@ -1109,9 +1109,10 @@ export const projects: Project[] = [
     title: "AX 업무 운영 시스템",
     category: "1인 사업 AX",
     featured: true,
-    mark: "AX",
+    logo: { src: "/projects/ax-operations-logo.svg", alt: "AX 업무 운영 시스템 아이콘" },
     cover: {
       type: "steps",
+      title: "업무 한 건이 지나가는 순서",
       alt: "사람이 할 일을 정하고, 규칙이 확인하고, AI가 만들고, 사람이 승인하는 순서",
       steps: [
         { icon: "person", label: "사람", sub: "할 일 결정" },
@@ -1126,6 +1127,9 @@ export const projects: Project[] = [
     status: "pilot",
     period: "2026.12 –",
     detail: {
+      wideScreens: [
+        { src: "/projects/ax-operations/office.webp", alt: "가상 사무실 화면: 여섯 담당이 차례로 일하고, 검수에서 돌아온 글을 콘텐츠 담당이 두 번 고친 기록", caption: "실제로 쓴 화면: 2026년 12월 16일 실행 기록입니다. 검수에서 돌려보내 두 번 고쳤고, 마지막은 사람이 고쳐서 완료했습니다", width: 1463, height: 766 },
+      ],
       // 근거: mkt_pipeline/README.md 개선 기록(qwen3.5:9b, baseline 1회 267초 → fast 4회 80~109초), 올림기록(2026-12-24~25)
       brief: [
         { label: "문제", value: "여러 채널의 기획, 제작, 검수, 발행을 혼자 반복했고, 할 일과 결과가 여러 곳에 흩어져 있었습니다." },
@@ -1506,6 +1510,7 @@ export const projects: Project[] = [
         "PC 한 대에서 돌기 때문에 PC가 꺼져 있으면 제작과 발행도 멈춥니다",
         "네이버 블로그 임시저장은 저장 여부를 확인하지 못한 글이 한 편 생겨, 두 번 저장하지 않도록 멈춰 두었습니다",
         "로컬 모델의 글은 사람이 다시 읽고 고쳐야 합니다",
+        "글쓰기 시간은 과제에 따라 다릅니다. 모델을 바꾸고 검사를 늘린 뒤에는 63~277초가 걸렸습니다",
       ],
       learnings: [
         "AI를 붙이기 전에 업무를 단계로 나누고, 누가 책임지는지 먼저 정해야 한다는 점을 배웠습니다",
@@ -1527,15 +1532,16 @@ export const projects: Project[] = [
     title: "로컬 LLM 운영 환경",
     category: "로컬 AI 운영",
     featured: true,
-    mark: "LLM",
-    // 근거: mkt_pipeline/README.md 개선 기록 (바꾸기 전 1회, 바꾼 뒤 4회). 막대 길이는 가장 느린 109초 기준
+    logo: { src: "/projects/local-llm-logo.svg", alt: "로컬 LLM 운영 환경 아이콘" },
+    // 근거: 대화 기록 2026-12-14 비교 (같은 과제 8번씩, 반복 억제 설정 1.5 → 0)
     cover: {
       type: "compare",
-      alt: "글쓰기 한 번에 걸린 시간이 267초에서 80~109초로 줄었습니다",
-      title: "로컬 AI가 초안을 이어 쓰는 시간",
+      alt: "한국어 글에 중국어가 섞인 횟수가 8번 중 7번에서 3번으로 줄었습니다",
+      title: "중국어가 섞인 횟수",
+      note: "같은 과제 8번씩",
       rows: [
-        { label: "고치기 전", value: "267초", amount: 267 },
-        { label: "고친 뒤", value: "80~109초", amount: 109 },
+        { label: "설정을 고치기 전", value: "7번", amount: 7 },
+        { label: "고친 뒤", value: "3번", amount: 3 },
       ],
     },
     summary: "글쓰기와 문서 검색을 외부 AI 서버로 보내지 않고 내 PC 안에서 처리하도록, 언어 모델을 설치하고 측정하며 고쳐 온 운영 환경입니다",
@@ -1551,6 +1557,9 @@ export const projects: Project[] = [
       "여러 프로그램이 같은 방식으로 모델을 부를 수 있는 주소를 제공합니다",
     ],
     detail: {
+      wideScreens: [
+        { src: "/projects/local-llm/error-trend.webp", alt: "AI 직원 다섯 명의 첫 초안 오류 평균: 앞 5회와 최근 5회 비교", caption: "실제로 쓴 화면: 고치기 전 첫 초안에 오류가 몇 개 있었는지 직원별로 비교합니다. 과제가 달라 난이도 차이는 있습니다", width: 1515, height: 314 },
+      ],
       brief: [
         { label: "문제", value: "내 문서와 업무 내용을 외부 AI로 보내지 않고 쓰고 싶었지만, 처음에는 느리고 한국어 글에 중국어가 섞였습니다." },
         { label: "내 역할", value: "쓸 모델과 설정의 기준을 정하고, 측정 결과와 실제 글을 보며 고칠 것을 결정했습니다. 코드와 측정 도구는 Claude Code와 함께 만들었습니다." },
@@ -1573,7 +1582,7 @@ export const projects: Project[] = [
       improvements: [
         { title: "생각하는 시간을 줄였습니다", problem: "초안을 이어 쓰는 데 267초가 걸렸고, 대부분을 답이 아닌 생각에 썼습니다.", change: "생각 과정을 끄고, 단계마다 모델을 다시 불러오지 않게 설정을 맞췄습니다.", result: "80~109초로 줄었습니다. 바꾸기 전은 1회, 바꾼 뒤는 4회 측정했습니다." },
         { title: "틀린 줄만 다시 쓰게 했습니다", problem: "문서 전체를 다시 쓰게 하니, 고칠 때마다 다른 곳이 새로 틀렸습니다.", change: "검사에 걸린 줄만 골라 다시 쓰게 했습니다.", result: "한 번 고치는 시간이 15~20초에서 2~5초로 줄었습니다." },
-        { title: "더 큰 모델로 바꿨습니다", problem: "9B 모델은 고치라는 지시를 자주 따르지 못했습니다.", change: "압축된 35B 모델로 바꾸고, 문서 검색 모델은 CPU로 옮겨 그래픽 메모리를 비웠습니다.", result: "글쓰기 1회가 약 90초에서 77초가 됐고, 문서 검색 점수는 그대로였습니다." },
+        { title: "더 큰 모델로 바꿨습니다", problem: "9B 모델은 고치라는 지시를 자주 따르지 못했습니다.", change: "압축된 35B 모델로 바꾸고, 문서 검색 모델은 CPU로 옮겨 그래픽 메모리를 비웠습니다.", result: "같은 과제의 첫 실행은 77초였지만, 중국어가 섞여 다시 쓰는 일이 늘면서 다른 과제에서는 159~277초까지 걸렸습니다. 그래서 다음 문제를 고쳤습니다." },
         { title: "중국어가 섞이는 일을 줄였습니다", problem: "같은 과제 8번 중 7번에서 한국어 글에 중국어가 섞였습니다.", change: "같은 말의 반복을 막는 설정이 섞임을 키우는 것을 비교로 확인해 껐고, 나온 단어는 한국어 뜻과 함께 표에 쌓았습니다.", result: "8번 중 3번으로 줄었고, 남은 단어는 표로 바꿔 이 때문에 다시 쓰는 일이 18회에서 0회가 됐습니다. 바꾼 뒤 2회 실행한 결과입니다." },
         { title: "오래 켜 두고 확인했습니다", problem: "한두 번 잘 되는 것만으로는 계속 쓸 수 있는지 알 수 없었습니다.", change: "길이가 다른 요청을 30분 동안 계속 보내며 속도, 온도, 메모리를 기록했습니다.", result: "199건 모두 성공했고, 뒤로 가도 속도가 떨어지지 않았습니다." },
         { title: "메모리 설정을 다시 고쳤습니다", problem: "다른 프로그램 몫으로 메모리를 많이 남기자, 실제로 쓸 때 모든 요청이 거절됐습니다.", change: "남겨 둘 메모리를 8GB에서 3GB로 낮추고 모델이 쓸 양의 상한을 정했습니다.", result: "실사용 시험의 요청 461건 중 459건이 성공했습니다. 실패한 2건은 다른 프로그램이 메모리를 더 쓸 때 나왔습니다." },
@@ -1631,6 +1640,7 @@ export const projects: Project[] = [
         "로컬 모델이 쓴 글은 사람이 다시 읽고 고쳐야 합니다",
         "다른 큰 프로그램을 함께 켜면 메모리가 부족해 느려지거나 요청이 거절될 수 있습니다",
         "모델은 항상 켜 두지 않고 필요할 때 켭니다",
+        "글쓰기 시간은 과제와 다시 쓰는 횟수에 따라 63~277초로 차이가 큽니다",
         "일부 비교는 한 번만 측정해, 다른 PC에서는 결과가 다를 수 있습니다",
       ],
       learnings: [
@@ -1647,7 +1657,7 @@ export const projects: Project[] = [
     title: "배당 관리 프로그램",
     category: "배당 · 자산 관리",
     featured: true,
-    mark: "배당",
+    logo: { src: "/projects/dividend-manager-logo.png", alt: "배당 관리 프로그램 아이콘" },
     summary: "두 증권사의 보유 종목과 배당 입금을 API로 모아, 실제로 받은 배당을 한곳에서 보여 주는 Windows 프로그램입니다",
     aiRole: "금액 계산에는 AI를 쓰지 않았고, 코드와 시험 작성에 Claude Code를 활용했습니다",
     tech: ["Python", "PySide6", "SQLite", "KB증권 Open API", "키움증권 REST API", "pandas", "PyInstaller"],
@@ -1757,6 +1767,17 @@ export const projects: Project[] = [
     featured: true,
     summary: "검색 데이터로 기획하고, AI 에이전트가 글 · 이미지 · 검수까지 맡는 콘텐츠 그로스 시스템입니다",
     aiRole: "LLM 멀티 에이전트로 글 · 이미지 · 검토 모델을 분리했습니다",
+    cover: {
+      type: "gates",
+      alt: "단계마다 GREEN, YELLOW, RED로 판정하고 RED면 자동으로 멈춥니다",
+      title: "단계마다 자동 판정",
+      note: "발행은 사람이 결정",
+      gates: [
+        { tone: "green", label: "GREEN", sub: "통과" },
+        { tone: "yellow", label: "YELLOW", sub: "사람이 확인" },
+        { tone: "red", label: "RED", sub: "자동으로 멈춤" },
+      ],
+    },
     logo: { src: "/projects/genloom-logo.svg", alt: "Genloom 로고" },
     tech: ["Python", "네이버 검색 · 데이터랩 API", "NVIDIA API (LLM)", "Claude Code", "matplotlib", "Playwright", "Vanilla JS 대시보드", "unittest"],
     status: "operating",
@@ -1773,6 +1794,9 @@ export const projects: Project[] = [
       "발행은 사람만 합니다. 자동 발행은 일부러 만들지 않았습니다",
     ],
     detail: {
+      wideScreens: [
+        { src: "/projects/genloom/dashboard.webp", alt: "블로그 글 목록 화면: 글마다 제목, 키워드, 발행 상태와 날짜 표시", caption: "실제로 쓰는 화면: 글마다 진행 상태를 확인합니다. 계정, 주소, 순위는 가렸습니다", width: 1800, height: 1125 },
+      ],
       // 발행 편수 · 테스트 수는 저장소마다 값이 달라(사이트 14편·448개, GitHub 10편·96개) 확인 전까지 뺀다.
       metrics: [
         { value: "4종", label: "LLM 비교 후 1종 채택" },
@@ -2213,6 +2237,14 @@ export const projects: Project[] = [
     category: "AI 리포트 자동화",
     featured: true,
     // Google Apps Script 공식 마크(simple-icons, 브랜드 색 #4285F4)로 만든 아이콘
+    cover: {
+      type: "files",
+      alt: "유튜브 데이터를 AI가 분석해 슬라이드, PDF, PPTX 리포트로 만듭니다",
+      title: "모은 데이터를 리포트로",
+      note: "메일로 전달",
+      from: "AI 분석",
+      files: ["슬라이드", "PDF", "PPTX"],
+    },
     logo: { src: "/projects/gas-automation-logo.svg", alt: "Google Apps Script 로고" },
     summary: "API로 모은 데이터를 AI가 분석해 슬라이드 · PDF 리포트로 만들고 메일로 보내는 Google Apps Script 자동화입니다",
     aiRole: "AI는 분석만 — 형식 검사를 통과한 결과만 문서로 만듭니다",
@@ -2468,13 +2500,17 @@ export const projects: Project[] = [
   },
   {
     slug: "anatomy-atlas",
-    // 사용자 요청(2026-12-26): Healthcare 직무 탭과 상세 페이지에서만 보여 준다.
-    roleOnly: true,
+    // 사용자 요청(2026-12-27): 홈 카드에도 보여 준다 (12-26에는 Healthcare 탭에서만 표시)
     kind: "web",
     title: "전신 해부학 지도",
-    mark: "해부학",
+    logo: { src: "/projects/anatomy-atlas-logo.svg", alt: "전신 해부학 지도 아이콘" },
+    aiRole: "용어 기준과 검수는 직접 맡고, 제작에는 Claude Code를 활용했습니다",
+    preview: [
+      { src: "/projects/anatomy-atlas/card-bones.webp", alt: "뼈만 켠 3D 전신 모델", width: 519, height: 1125 },
+      { src: "/projects/anatomy-atlas/card-all.webp", alt: "근육까지 모두 켠 3D 전신 모델", width: 519, height: 1125 },
+    ],
     category: "해부학 교육 자료",
-    featured: false,
+    featured: true,
     summary: "뼈 · 근육 · 신경 · 장기 686개 항목을 한국어로 찾아보고, 3D로 돌려 볼 수 있는 무료 공개 해부학 자료입니다",
     tech: ["Python", "JavaScript", "3D (GLB)", "JSON · CSV", "GitHub Pages", "Claude Code"],
     status: "live",

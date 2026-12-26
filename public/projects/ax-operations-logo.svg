@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#1b64da"/>
+  <!-- 두 갈래 업무가 이어져 마지막에 사람이 승인한다 -->
+  <path d="M19 19h6c8 0 6 13 13 13M19 45h6c8 0 6-13 13-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+  <rect x="10" y="12" width="14" height="14" rx="4.5" fill="#fff"/>
+  <rect x="10" y="38" width="14" height="14" rx="4.5" fill="#fff"/>
+  <circle cx="44" cy="32" r="12" fill="#fff"/>
+  <path d="M38.5 32.3l4 4 7-7.6" fill="none" stroke="#1b64da" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
